@@ -1,0 +1,4 @@
+{
+  "_about": "The 27 EU member states as country-code TLDs (Greece = gr). Safer regions rule 5 (owner 2026-12-04): .eu is added when the user's country is an EU member. Read by tools/build-country-geo.mjs. Review when membership changes.",
+  "members": ["at", "be", "bg", "hr", "cy", "cz", "dk", "ee", "fi", "fr", "de", "gr", "hu", "ie", "it", "lv", "lt", "lu", "mt", "nl", "pl", "pt", "ro", "sk", "si", "es", "se"]
+}

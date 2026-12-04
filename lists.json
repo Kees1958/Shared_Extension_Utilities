@@ -1,14 +1,15 @@
 {
-  "version": "2026.12.04-2",
+  "version": "2026.12.04-3",
   "files": {
     "data/active-threat-hosts.js": "eba8ea6cbbf4b9bdcd78c51838872bd1de52562fab42c748d49bf3ac2d87f857",
     "data/builtin-domains.js": "11f8b29312a6c6652f063e93061c64102952acecc687e8ffe22b385c4bac4fe6",
-    "data/country-data.js": "7aa955f2bdf7f8fbfaf2ae51ac6fe0f634992ca980be6f6a309ccd9075be4af4",
+    "data/country-data.js": "d74f3327b51bdba53217ac55178a248c2831a6f78c8490cd39336fc8fb22f6fe",
+    "data/country-geo.js": "6f5c75646f31fd9ee9938b8582e0f4d232899984e1a44a05c61da14cfbe6cd35",
     "data/messaging-bot-channels.js": "cc3693db026023414e4fc176951440c39f9ba1f55daaf3cb813bab1fbba9ffb8",
     "data/network-data.js": "bf499afde9dcfc706d331fe73672af6b64725f05cf02c0e956e801f1384e29e0",
     "data/scam-host-list.js": "7c8c6cc0d25544f356b099997cb7b644a747fe2a5d2837b621690eb9971d2513",
     "data/spam-tlds.js": "be721e2fd8de1dcf8aeae2c5ccbdb3b727e648469b731987f9ad2525e32af8e2",
-    "data/tld-constants.js": "48a89a52efb19f6bab2fc4b3064e2751dab60c16fe9ddab7c5b761bf5d297bf0",
+    "data/tld-constants.js": "a9ab3bf05e1f9d2f14df2c110f6b2fa5ea603923777c721354529fc7c10568bb",
     "util/Brands.default.js": "b1cb80e90d044df50a586e6d110665bae6432e8369254cdfab11b5c8d823f7be",
     "util/GovSuffixes.default.js": "911c0c0c6c3b3905fc9b45c035dadf211f18343340c797a77b6366dfe8ec9003",
     "util/HostList.default.js": "5c14bd68b967520dfd4567a17a133602610c06514d78902210c64f5763d5f7f7",

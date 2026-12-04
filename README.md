@@ -13,7 +13,7 @@ uBlock Dynamic.
 
 | Folder / file | What it holds |
 |---|---|
-| `lists/data/` | Finished data modules the extensions copy (abused TLDs, suspicious domains, built-in whitelist, local network, active-threat hosts, safer regions, messaging bots) |
+| `lists/data/` | Finished data modules the extensions copy (abused TLDs, suspicious domains, built-in whitelist, local network, active-threat hosts, safer regions incl. borders/time zones/EU members, messaging bots) |
 | `lists/util/` | Finished list modules (`<Name>.default.js`) the extensions copy. Also six reader modules the builders need to run (`BloomFilter.js`, `UrlUtils.js`, `PublicSuffixList.js`, `LazyJson.js`, `SuspiciousDomains.js`, `RiskyHostingSites.js`); extensions never copy these from here |
 | `lists.json` | The lists release: version, a sha256 per list, and the review state. The extensions' sync tool reads it |
 | `sources/curated/` | The hand-scored tables and the never-block exceptions (owner-maintained) |
@@ -51,6 +51,9 @@ Node 20+ is needed, and network access for `--fetch` and the top-sites list.
    - `node tools/update-domain-age-lists.mjs --fetch`
    - `node tools/update-top-sites.mjs`
    - `node tools/build-scam-host-list.mjs`
+   - Safer-region country data (by hand — this machine can't download it): save GeoNames'
+     `countryInfo.txt` as `sources/raw/geonames-countryInfo.txt`, copy `zone.tab` and the `L` lines of `tzdata.zi`
+     from a current tzdata into `sources/raw/tz-zone.tab` / `tz-links.txt`, then `node tools/build-country-geo.mjs`
 2. If you edited a table in `sources/curated/`: run `node tools/build-curated-lists.mjs`, then
    `rebuild-host-list.mjs` and `build-scam-host-list.mjs`. HostList (the rating) leaves out every host in those
    tables; the suspicious-domains block list does not — it blocks every source host except the big website hosts in

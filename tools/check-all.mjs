@@ -19,6 +19,7 @@ const JS_RE = /\.(m?js)$/;
 const STEPS = Object.freeze([
   ["build-spam-tlds.mjs", "--check"],
   ["build-scam-host-list.mjs", "--check"],
+  ["build-country-geo.mjs", "--check"],
   ["test-dnr-filter.mjs"],
   ["check-whitelist.mjs"],
   ["check-list-freshness.mjs"],

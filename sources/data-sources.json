@@ -182,14 +182,26 @@
       "licence": "n/a — this project"
     },
     "country-data": {
-      "what": "Safer regions: language/country → TLDs (hand-maintained)",
+      "what": "Safer regions: which languages each country speaks (hand-maintained); the rules are in core/tld-engine.js",
       "file": "data/country-data.js",
       "tool": null,
       "source": "hand-maintained in this repository",
       "licence": "n/a — this project"
     },
+    "country-geo": {
+      "title": "Safer regions: borders, time zones, EU members",
+      "what": "COUNTRY_NEIGHBOURS (land borders, safer-region rule 2), TIMEZONE_COUNTRY (time-zone name → country, rule 6), EU_MEMBER_TLDS (rule 5)",
+      "file": "data/country-geo.js",
+      "tool": "build-country-geo.mjs",
+      "source": "GeoNames countryInfo.txt (sources/raw/geonames-countryInfo.txt, downloaded by the owner 2026-12-04 — this machine cannot reach download.geonames.org); IANA tz database 2026e zone.tab + link aliases (sources/raw/tz-zone.tab, tz-links.txt); sources/curated/EuMembers.json",
+      "licence": "GeoNames: CC BY 4.0 (credit: GeoNames, www.geonames.org); tz database: public domain",
+      "sourceRelease": "GeoNames 2026-12-04, tzdata 2026e",
+      "entries": 249,
+      "updatedAt": "2026-12-04",
+      "_note": "Owner decisions 2026-12-04 (claude/3pm-ui-from-3dm-design.md). Refresh by hand: save countryInfo.txt into sources/raw/geonames-countryInfo.txt and copy zone.tab / the 'L' lines of tzdata.zi from a current tzdata, then run build-country-geo.mjs."
+    },
     "tld-constants": {
-      "what": "Safer regions: TLD constants (hand-maintained)",
+      "what": "Safer regions: the base TLDs (common TLDs every user starts with)",
       "file": "data/tld-constants.js",
       "tool": null,
       "source": "hand-maintained in this repository",
