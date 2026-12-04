@@ -1,0 +1,59 @@
+# Family rules — every extension
+
+These rules apply to **every** extension: 3P Matrix (3PM), Safe Surfing Sentinel (SSS), DownloadSentinel (DS),
+3D Matrix Evolution (3DM) and uBlock Dynamic (uBD). They are the owner's standing decisions. Where a full manual
+below says something different, **this file wins**.
+
+The full manuals (detailed rules with their numbers, such as C21 or B4):
+- [`Xplainer_Programming_principles_audit.md`](Xplainer_Programming_principles_audit.md): 3PM, SSS, DS and 3DM
+  (PDF: `3P-Matrix-Programming-Principles-v24.pdf`).
+- [`Xplainer_Programming_principles_conscript.md`](Xplainer_Programming_principles_conscript.md): uBD
+  (PDF: `Engineering_Manual_v15.pdf`).
+
+The two manuals started as one text and have since grown apart. Some rule numbers mean different rules in the two
+(for example C48–C53). Merging them into one manual is open work for the owner (see README, "Open work").
+
+Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its own extra rules, and a link here.
+
+## Working with the owner
+- **Don't assume.** When in doubt, ask. Follow instructions literally.
+- **Ask before zipping.** Never make a release zip without the owner asking for it.
+- **No version number until a zip is asked for.** Work done after the last zip is "Next version" (changelogs, code
+  comments). The number is set (manifest, package.json, changelog headings) only when the owner asks for the zip.
+- **Fixing your own mistake keeps the version**; a new request gets the next version.
+- **Observations:** at most 5 lines, in simple English that non-native readers understand.
+- **State the consumer inventory before saying "done":** which other places use the same fact or logic, and that
+  they were checked.
+- **After a functional change, the UI and hover texts must still match it**, in every extension that shows it.
+
+## Code
+- **Structured, modular code.** One module, one job.
+- **All variables, switches and magic numbers in one place**, with a clear comment. No hard-coded values, in tests
+  too.
+- **Guards that initialise, clear and release** every resource (memory, timers, storage).
+- **Reuse proven solutions** (C21): look for how another extension of the family already solves it before inventing.
+
+## Data lists — `Shared_Extension_Utilities` (owner 2026-12-04)
+- **Every data list is made in one place:** the `Shared_Extension_Utilities` repository (lists, their sources and
+  the tools that build them). An extension never builds or edits a list.
+- **An extension copies the finished lists it uses** with `tools/sync-shared-lists.mjs` (the same file in every
+  extension) and records the lists version and file hashes in `tools/shared-lists.json`.
+- **Copy only what is used.** The sync check fails on a copied file that nothing in the extension uses.
+- **The release check runs `sync-shared-lists.mjs --check`.** It fails when a copied list was edited by hand, is
+  unused, or is due for the owner's review.
+- **Owner review at every major release of any extension** for the hand-scored tables (reviewOn "major" in
+  `sources/data-sources.json`). Today these are the abused-TLD scores and the risky-platforms table.
+
+## Releases and GitHub (owner 2026-12-04)
+- **One release zip per extension:** `<name>-<version>-extension.zip`. The word "extension" and the version are in
+  the file name only. Inside is ONE folder without the version (for example `3P-Matrix/`), never a flat zip.
+- **Docs and tools are not zipped.** They live on GitHub only. Docs stay out of the extension, so a list-only update
+  can pass Chrome Web Store skip-review.
+- **Changelogs live in the docs, never in the extension.**
+- **Keep GitHub up to date.** Every zipped release is also put on the extension's GitHub repository, in the repo
+  layout (unpacked extension in the root, tools in `tools/`, docs in the root). First check GitHub for edits the
+  owner made there and carry them over, then commit the same source as the zip, then push.
+- **Unreleased "next version" work goes to the `next-version` branch**, never to `main`. `main` always holds the
+  last released version.
+- **GitHub protection** (`protect-repos.sh`): no force push and no deletion of the default branch; tags can't be
+  moved or deleted. A mistake on `main` is fixed with a new commit.

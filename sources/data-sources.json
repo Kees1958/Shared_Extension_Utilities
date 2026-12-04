@@ -1,0 +1,204 @@
+{
+  "_about": "Register of every data list in Shared_Extension_Utilities: what it is, where it comes from, its licence, which tool in tools/ rebuilds it, the source snapshot it was built from, and when. Every lists/util/*.default.js must be registered (check-list-freshness.mjs). updateOn \"refresh\" = rebuilt from upstream at least every MAX_AGE_DAYS (check-list-freshness.mjs) and before an extension release copies it; curated lists (no updateOn) are rebuilt when their sources/curated/ table is edited. reviewOn \"major\" (owner 2026-12-04) = the owner reviews the table at EVERY major release of ANY extension that copies it: reviewedForMajor records the major per extension, and the extension's sync check fails while its own major is higher. sameSnapshotAs: two lists from one raw snapshot record the same sourceRelease. Moved from 3P Matrix 5.2.1 tools/data-sources.json on 2026-12-04.",
+  "lists": {
+    "top-sites": {
+      "what": "Chrome UX Report origins ranked ≤ 100,000 → registered domains, + brand websites + GovSuffixes (gen-brands-data.mjs) → Bloom filter (look-alike check; DownloadSentinel 3.2.0 method since 4.3.0)",
+      "file": "util/TopSitesFilter.default.js",
+      "tool": "update-top-sites.mjs",
+      "updateOn": "refresh",
+      "source": "https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global/current.csv.gz",
+      "licence": "CC BY 4.0 — Chrome UX Report by Google",
+      "sourceRelease": "202610",
+      "entries": 80359,
+      "updatedAt": "2026-11-29"
+    },
+    "platform-suffixes": {
+      "what": "Public Suffix List PRIVATE section — platforms where anyone gets a subdomain (no domain age for those sites)",
+      "file": "util/PlatformSuffixes.default.js",
+      "tool": "update-domain-age-lists.mjs",
+      "updateOn": "refresh",
+      "source": "https://publicsuffix.org/list/public_suffix_list.dat",
+      "licence": "MPL 2.0 — Public Suffix List (Mozilla)",
+      "sourceRelease": "snapshot sha256:09b3c0478885",
+      "entries": 3559,
+      "updatedAt": "2026-11-29",
+      "sameSnapshotAs": "public-suffix-list"
+    },
+    "rdap-cctlds": {
+      "what": "Two-letter ccTLDs with an RDAP service (IANA RDAP bootstrap) — others have no domain age",
+      "file": "util/RdapCctlds.default.js",
+      "tool": "update-domain-age-lists.mjs",
+      "updateOn": "refresh",
+      "source": "https://data.iana.org/rdap/dns.json",
+      "licence": "IANA public registry data",
+      "sourceRelease": "2026-10-22T23:00:04Z",
+      "entries": 73,
+      "updatedAt": "2026-11-29"
+    },
+    "abused-tlds": {
+      "what": "HaGeZi 'The World's Most Abused TLDs' — 3P scripts/frames blocked from level 2 up; first-party visit = heuristics signal only (core/site-scorer.js SPAM_TLDS check)",
+      "file": "data/spam-tlds.js",
+      "tool": "build-spam-tlds.mjs",
+      "updateOn": "refresh",
+      "source": "https://github.com/hagezi/dns-blocklists (adblock/spam-tlds-ublock.txt)",
+      "licence": "GPLv3 — HaGeZi DNS blocklists",
+      "sourceRelease": "2026.1129.0835.44",
+      "entries": 446,
+      "updatedAt": "2026-11-29",
+      "_note": "Added to this register in the 4.5.1 audit (was shipped but unregistered since first introduced — C39a gap). Rebuilt with build-spam-tlds.mjs (from the already-cached spam-tlds-ublock.txt — same 445 TLDs / 1039 exceptions, source release unchanged) to confirm the register and the shipped file actually match, not just to bump the version stamp."
+    },
+    "host-list": {
+      "what": "Merged, deduplicated host-risk table: HaGeZi DynDNS + HaGeZi Badware Hoster + Kees1958 'Suspicious websites' (risk score only, never a block — feeds core/site-scorer.js's site-visit check AND core/download-guard.js's download check via BrowserProtection.js/ScoringEngineV2.js). Since 5.1.11 this is the only place 3P Matrix uses the Kees1958 list (its former hard-block snapshot data/suspicious-hosting.js was deleted).",
+      "file": "util/HostList.default.js",
+      "tool": "rebuild-host-list.mjs",
+      "updateOn": "refresh",
+      "source": "https://github.com/hagezi/dns-blocklists (wildcard/dyndns-onlydomains.txt, wildcard/hoster-onlydomains.txt); https://github.com/Kees1958/W3C_annual_most_used_survey_blocklist (Suspicious websites.txt)",
+      "licence": "GPLv3 — HaGeZi DNS blocklists; Kees1958 repository has no LICENSE file on file (confirmed 2026-10-21)",
+      "sourceRelease": "merge generated 2026-11-29",
+      "entries": 3341,
+      "updatedAt": "2026-11-29",
+      "_note": "Added to this register in the 4.5.1 audit (C39a gap — this list was shipped, consumed by two separate check paths, but had no register entry, and the only script that rebuilt it was DownloadSentinel's own update-lists.mjs, which hardcodes an EXT_ROOT = REPO_ROOT/EXTENSION sibling-folder layout matching neither the DS tools artifact nor this project's actual lib/downloadsentinel/{util,...} tree). Closed in the same audit by rebuild-host-list.mjs — a native 3P-Matrix-tools script that ports the identical merge logic (same sources, same scores, same overlap exclusion against this extension's own SuspiciousDomains.js/RiskyHostingSites.js) against this project's own file paths, per the user's 'don't touch DS' instruction. Rebuilt result: still 2642 domains (was 2642) — same data, now actually produced by a tool this project owns."
+    },
+    "public-suffix-list": {
+      "what": "Public Suffix List — registrable-domain boundaries (site, download and look-alike checks); same snapshot as platform-suffixes",
+      "file": "util/PublicSuffixList.default.js",
+      "tool": "update-psl.mjs",
+      "updateOn": "refresh",
+      "source": "https://publicsuffix.org/list/public_suffix_list.dat",
+      "licence": "MPL-2.0",
+      "sameSnapshotAs": "platform-suffixes",
+      "sourceRelease": "snapshot sha256:09b3c0478885",
+      "entries": 10512,
+      "updatedAt": "2026-11-29"
+    },
+    "brands": {
+      "what": "Brand keyword → real websites (look-alike + brand-impersonation checks)",
+      "file": "util/Brands.default.js",
+      "tool": "gen-brands-data.mjs",
+      "source": "curated (tables in tools/gen-brands-data.mjs)",
+      "licence": "n/a — curated by this project",
+      "sourceRelease": "curated",
+      "entries": 539,
+      "updatedAt": "2026-11-03"
+    },
+    "gov-suffixes": {
+      "what": "Shared government suffixes — real sites, never a brand; unioned into top-sites",
+      "file": "util/GovSuffixes.default.js",
+      "tool": "gen-brands-data.mjs",
+      "source": "curated (tables in tools/gen-brands-data.mjs)",
+      "licence": "n/a — curated by this project",
+      "sourceRelease": "curated",
+      "entries": 6,
+      "updatedAt": "2026-11-03"
+    },
+    "suspicious-domains": {
+      "what": "Risky platforms (owner name 2026-12-04; module still named SuspiciousDomains): DynDNS services and popular platforms (github.io, drive.google.com, bit.ly, discord.com, jsdelivr.net …) with risk scores — RATING ONLY, never blocked",
+      "file": "util/SuspiciousDomains.default.js",
+      "tool": "build-curated-lists.mjs",
+      "source": "curated (sources/curated/SuspiciousDomains.json)",
+      "licence": "n/a — curated by this project",
+      "sourceRelease": "curated",
+      "entries": 48,
+      "updatedAt": "2026-11-03",
+      "title": "Risky platforms",
+      "reviewOn": "major",
+      "reviewedForMajor": {
+        "3P Matrix": 5,
+        "Safe Surfing Sentinel": 2,
+        "DownloadSentinel": 3,
+        "3D Matrix Evolution": 1
+      },
+      "_note": "Not the 'suspicious domains' block list (data/scam-host-list.js, HostList's domains). HostList leaves out every domain in this table and in RiskyHostingSites (no double counting), so the two never overlap. At the next review: check merging with RiskyHostingSites and UrlShorteners."
+    },
+    "suspicious-tlds": {
+      "what": "Risk scores for abused TLDs — the owner's enrichment of HaGeZi's abused-TLD list (data/spam-tlds.js), used for rating sites and downloads",
+      "file": "util/SuspiciousTlds.default.js",
+      "tool": "build-curated-lists.mjs",
+      "source": "curated (sources/curated/SuspiciousTlds.json)",
+      "licence": "n/a — curated by this project",
+      "sourceRelease": "curated",
+      "entries": 27,
+      "updatedAt": "2026-11-03",
+      "reviewOn": "major",
+      "reviewedForMajor": {
+        "3P Matrix": 5,
+        "Safe Surfing Sentinel": 2,
+        "DownloadSentinel": 3,
+        "3D Matrix Evolution": 1
+      },
+      "_note": "Owner decision 2026-12-04: HaGeZi's list is the base for rating too; these 27 scores are extra weight. 6 of them are not in HaGeZi's list (xyz, live, digital, solutions, email, info). The rating code still reads only this table — switching it to 'HaGeZi + this weight' is open work."
+    },
+    "risky-hosting-sites": {
+      "what": "User-upload / file-sharing platforms with a risk score",
+      "file": "util/RiskyHostingSites.default.js",
+      "tool": "build-curated-lists.mjs",
+      "source": "curated (sources/curated/RiskyHostingSites.json)",
+      "licence": "n/a — curated by this project",
+      "sourceRelease": "curated",
+      "entries": 59,
+      "updatedAt": "2026-11-03"
+    },
+    "url-shorteners": {
+      "what": "URL-shortener domains (informational signal)",
+      "file": "util/UrlShorteners.default.js",
+      "tool": "build-curated-lists.mjs",
+      "source": "curated (sources/curated/UrlShorteners.json)",
+      "licence": "n/a — curated by this project",
+      "sourceRelease": "curated",
+      "entries": 20,
+      "updatedAt": "2026-11-03"
+    },
+    "scam-host-list": {
+      "title": "Suspicious domains (block list)",
+      "what": "The domain names of HostList (util/HostList.default.js), sorted, no scores — the 'suspicious domains' block list (3P scripts/frames, live connections, data sent)",
+      "file": "data/scam-host-list.js",
+      "tool": "build-scam-host-list.mjs",
+      "source": "generated from util/HostList.default.js",
+      "licence": "as HostList (GPLv3 HaGeZi + Kees1958)",
+      "sourceRelease": "merge generated 2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    "network-data": {
+      "what": "Adult/high-risk sites and local-network names/ranges (hand-maintained)",
+      "file": "data/network-data.js",
+      "tool": null,
+      "source": "hand-maintained in this repository",
+      "licence": "n/a — this project"
+    },
+    "builtin-domains": {
+      "what": "The built-in whitelist: trusted third-party hosts by category (hand-maintained)",
+      "file": "data/builtin-domains.js",
+      "tool": null,
+      "source": "hand-maintained in this repository",
+      "licence": "n/a — this project"
+    },
+    "active-threat-hosts": {
+      "what": "GitHub/GitLab hosts currently used to deliver malware, with their delivery shapes (hand-maintained)",
+      "file": "data/active-threat-hosts.js",
+      "tool": null,
+      "source": "hand-maintained in this repository",
+      "licence": "n/a — this project"
+    },
+    "country-data": {
+      "what": "Safer regions: language/country → TLDs (hand-maintained)",
+      "file": "data/country-data.js",
+      "tool": null,
+      "source": "hand-maintained in this repository",
+      "licence": "n/a — this project"
+    },
+    "tld-constants": {
+      "what": "Safer regions: TLD constants (hand-maintained)",
+      "file": "data/tld-constants.js",
+      "tool": null,
+      "source": "hand-maintained in this repository",
+      "licence": "n/a — this project"
+    },
+    "messaging-bot-channels": {
+      "what": "Messaging-bot endpoints phishing pages send stolen data to: Telegram, Discord, Slack (hand-maintained)",
+      "file": "data/messaging-bot-channels.js",
+      "tool": null,
+      "source": "hand-maintained in this repository",
+      "licence": "n/a — this project"
+    }
+  }
+}
