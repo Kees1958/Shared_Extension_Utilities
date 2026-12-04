@@ -29,7 +29,7 @@ Each extension has `tools/sync-shared-lists.mjs` (the same file everywhere) and 
 The JSON maps "path in the extension" to "path in `lists/`".
 
 ```
-node tools/sync-shared-lists.mjs --github lists-2026.12.04     # copy a tagged lists release
+node tools/sync-shared-lists.mjs --github <commit or tag>      # copy a lists release (pin a commit or a tag)
 node tools/sync-shared-lists.mjs --check                       # release check (no network needed)
 node tools/sync-shared-lists.mjs --check --github main         # … and: is there anything newer?
 ```
@@ -55,8 +55,10 @@ Node 20+ is needed, and network access for `--fetch` and the top-sites list.
    `rebuild-host-list.mjs` and `build-scam-host-list.mjs`. HostList leaves out every host in those tables.
 3. If you edited the brand tables: run `node tools/gen-brands-data.mjs`, then `update-top-sites.mjs`.
 4. Run `node tools/build-manifest.mjs --version YYYY.MM.DD`, then `node tools/check-all.mjs`. It must pass.
-5. Commit, tag `lists-YYYY.MM.DD`, push the commit and the tag.
-6. In each extension: run `sync-shared-lists.mjs --github lists-YYYY.MM.DD`, then the extension's own checks.
+5. Commit and push. Optionally tag the commit `lists-YYYY.MM.DD`. Claude's sessions can't push tags, so the owner adds
+   the tag (on GitHub: Releases → Draft a new release → new tag).
+6. In each extension: run `sync-shared-lists.mjs --github <commit or tag>`, then the extension's own checks. The sync
+   records the lists version and the commit.
 
 Every refreshed list must be rebuilt at least every 90 days (`check-list-freshness.mjs`), and before an extension
 release copies it.
@@ -73,6 +75,9 @@ A review means Claude proposes changes and the owner approves them. After that, 
 `sync-shared-lists.mjs --check` fails.
 
 ## Open work (2026-12-04)
+- **Tag `lists-2026.12.04`** (commit `442f879`, the first lists release) could not be pushed from Claude's session.
+  The extensions record the commit, so nothing depends on the tag.
+- **uBlock Dynamic's release tool still makes three zips** (extension, tools, docs). The family rule is one zip.
 - **Merge the two manuals into one.** They share most rules, but some numbers mean different rules (C48–C53). This
   needs the owner's choice of numbering.
 - **Abused-TLD rating:** the rating code still reads only the 27-score table. The decision is "HaGeZi's list plus
