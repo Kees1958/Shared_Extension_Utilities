@@ -150,13 +150,15 @@
     },
     "scam-host-list": {
       "title": "Suspicious domains (block list)",
-      "what": "The domain names of HostList (util/HostList.default.js), sorted, no scores — the 'suspicious domains' block list (3P scripts/frames, live connections, data sent)",
+      "what": "Every host of the three raw sources (HaGeZi DynDNS + HaGeZi Badware Hoster + Kees1958 'Suspicious websites'), sorted, no scores, minus the never-block exceptions (sources/curated/NeverBlockHosts.json) — the 'suspicious domains' block list (3P scripts/frames, live connections, data sent)",
       "file": "data/scam-host-list.js",
       "tool": "build-scam-host-list.mjs",
-      "source": "generated from util/HostList.default.js",
+      "source": "the raw sources in sources/raw/ (tools/host-sources.mjs) − sources/curated/NeverBlockHosts.json",
       "licence": "as HostList (GPLv3 HaGeZi + Kees1958)",
-      "sourceRelease": "merge generated 2026-11-29",
-      "updatedAt": "2026-11-29"
+      "sourceRelease": "generated 2026-12-04 from the raw snapshot of 2026-11-29",
+      "entries": 3363,
+      "updatedAt": "2026-12-04",
+      "_note": "2026-12-04 (owner, option B): no longer made from HostList's domains — HostList leaves out hosts the curated tables rate, so 31 source hosts were rated but never blocked. Now every source host is blocked except 9 big website hosts (github.io, raw.githubusercontent.com, pages.dev, vercel.app, netlify.app, web.app, onrender.com, surge.sh, sourceforge.net): rated only. --check also proves every source host is on the list and no exception is."
     },
     "network-data": {
       "what": "Adult/high-risk sites and local-network names/ranges (hand-maintained)",

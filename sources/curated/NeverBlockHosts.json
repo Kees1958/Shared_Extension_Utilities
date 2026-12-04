@@ -1,0 +1,12 @@
+{
+  "_about": "Hosts in the suspicious-host sources that are rated (HostList, SuspiciousDomains, RiskyHostingSites) but never put on the suspicious-domains BLOCK list (lists/data/scam-host-list.js): big website hosts that many normal sites load code or widgets from. Owner decision 2026-12-04 (option B): blocking them would break normal sites from level 2. Read by tools/build-scam-host-list.mjs (tools/host-sources.mjs). Subdomains listed in a source (e.g. a test host under web.app) are still blocked themselves.",
+  "github.io": "GitHub Pages — many sites embed widgets and scripts hosted here",
+  "raw.githubusercontent.com": "GitHub raw files — scripts and data loaded by normal sites",
+  "pages.dev": "Cloudflare Pages — normal site hosting",
+  "vercel.app": "Vercel — normal site hosting",
+  "netlify.app": "Netlify — normal site hosting",
+  "web.app": "Firebase Hosting — normal site hosting",
+  "onrender.com": "Render — normal site and API hosting",
+  "surge.sh": "Surge — normal static-site hosting",
+  "sourceforge.net": "SourceForge — open-source project downloads"
+}

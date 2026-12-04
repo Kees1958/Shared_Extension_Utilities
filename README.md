@@ -16,7 +16,7 @@ uBlock Dynamic.
 | `lists/data/` | Finished data modules the extensions copy (abused TLDs, suspicious domains, built-in whitelist, local network, active-threat hosts, safer regions, messaging bots) |
 | `lists/util/` | Finished list modules (`<Name>.default.js`) the extensions copy. Also six reader modules the builders need to run (`BloomFilter.js`, `UrlUtils.js`, `PublicSuffixList.js`, `LazyJson.js`, `SuspiciousDomains.js`, `RiskyHostingSites.js`); extensions never copy these from here |
 | `lists.json` | The lists release: version, a sha256 per list, and the review state. The extensions' sync tool reads it |
-| `sources/curated/` | The hand-scored tables (owner-maintained) |
+| `sources/curated/` | The hand-scored tables and the never-block exceptions (owner-maintained) |
 | `sources/raw/` | Cached upstream downloads (HaGeZi, Public Suffix List, IANA RDAP) |
 | `sources/data-sources.json` | The register: every list, what it is, source, licence, tool, snapshot, date, review |
 | `exports/builtin-whitelist.json` | The built-in whitelist as JSON, for uBlock Dynamic and DownloadSentinel reviews |
@@ -52,7 +52,9 @@ Node 20+ is needed, and network access for `--fetch` and the top-sites list.
    - `node tools/update-top-sites.mjs`
    - `node tools/build-scam-host-list.mjs`
 2. If you edited a table in `sources/curated/`: run `node tools/build-curated-lists.mjs`, then
-   `rebuild-host-list.mjs` and `build-scam-host-list.mjs`. HostList leaves out every host in those tables.
+   `rebuild-host-list.mjs` and `build-scam-host-list.mjs`. HostList (the rating) leaves out every host in those
+   tables; the suspicious-domains block list does not — it blocks every source host except the big website hosts in
+   `sources/curated/NeverBlockHosts.json` (rated, never blocked).
 3. If you edited the brand tables: run `node tools/gen-brands-data.mjs`, then `update-top-sites.mjs`.
 4. Run `node tools/build-manifest.mjs --version YYYY.MM.DD`, then `node tools/check-all.mjs`. It must pass.
 5. Commit and push. Optionally tag the commit `lists-YYYY.MM.DD`. Claude's sessions can't push tags, so the owner adds

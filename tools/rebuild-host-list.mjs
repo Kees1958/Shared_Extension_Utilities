@@ -16,7 +16,7 @@
 // repo root; it still does not know lib/downloadsentinel/, so this script stays the one for 3P Matrix's copy.)
 //
 // Method (ported from DownloadSentinel tools/update-lists.mjs, same scores/sources):
-//   1. Read the three raw lists (cached under sources/raw/, or re-fetch with --fetch).
+//   1. Read the three raw lists (tools/host-sources.mjs; cached under sources/raw/, or re-fetch with --fetch).
 //   2. Drop any domain already covered by this extension's OWN hand-curated modules
 //      (lib/downloadsentinel/util/SuspiciousDomains.js, RiskyHostingSites.js) — "existing entries win
 //      on overlap, no double counting" (same rule DS's own tool applies).
@@ -30,63 +30,23 @@
 // Exit:   0 = written · 1 = refused (sanity guard) · 2 = did not run (download/parse/folder)
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { existsSync } from "node:fs";
-import { join, resolve, dirname } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { LIB_UTIL, FETCH_FLAG, writeListModule, recordList, readRawSource, today } from "./list-modules.mjs";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { LIB_UTIL, FETCH_FLAG, writeListModule, recordList, today } from "./list-modules.mjs";
 import { defaultRoots, isListsRoot } from "./repo-layout.mjs";
+import { SOURCES, readSourceDomains } from "./host-sources.mjs";
 
 // ── Settings (one place) ─────────────────────────────────────────────────────
-const HERE = dirname(fileURLToPath(import.meta.url));
 const EXIT = Object.freeze({ OK: 0, REFUSED: 1, DID_NOT_RUN: 2 });
 const LIST_ID = "host-list";
 const DEFAULT_EXTENSION = defaultRoots().extension;   // Shared_Extension_Utilities: lists/ (repo-layout.mjs)
 const MODULE_NAME = "HostList";
-const MIN_RAW_BYTES = 500;                           // guard: refuse an empty/error-page raw file
-const MIN_PER_LIST = 50;                             // guard: refuse a truncated/format-changed download
-
-// Per-list source + base score — identical to DownloadSentinel tools/update-lists.mjs's SOURCES.
-const SOURCES = Object.freeze({
-  HAGEZI_DYNDNS:   { url: "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt",
-                      rawFile: "hagezi-dyndns.txt", tag: "HaGeZi-DynDNS", score: 60, minBytes: MIN_RAW_BYTES },
-  HAGEZI_HOSTER:   { url: "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt",
-                      rawFile: "hagezi-hoster.txt", tag: "HaGeZi-Hoster", score: 65, minBytes: MIN_RAW_BYTES },
-  KEES_SUSPICIOUS: { url: "https://raw.githubusercontent.com/Kees1958/W3C_annual_most_used_survey_blocklist/refs/heads/master/Suspicious%20websites.txt",
-                      rawFile: "kees-suspicious.txt", tag: "Kees-Suspicious", score: 50, minBytes: MIN_RAW_BYTES },
-});
-const KEES_RULE_RE = /^\|\|([a-z0-9.-]+)\^\$script,subdocument,websocket,third-party$/i;
+// The three sources, their parsers, scores and size guards: tools/host-sources.mjs (shared with build-scam-host-list).
 
 function didNotRun(msg) { console.error(`rebuild-host-list: DID NOT RUN — ${msg}`); process.exit(EXIT.DID_NOT_RUN); }
 function refuse(msg) { console.error(`rebuild-host-list: REFUSED — ${msg}`); process.exit(EXIT.REFUSED); }
 function arg(name) { const i = process.argv.indexOf(`--${name}`); return i === -1 ? null : process.argv[i + 1]; }
 const SHOULD_FETCH = process.argv.includes(FETCH_FLAG);
-
-function parseHageziOnlyDomains(text) {
-  const domains = [];
-  for (const rawLine of text.split("\n")) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-    domains.push(line.toLowerCase());
-  }
-  return domains;
-}
-
-function parseKeesSuspicious(text) {
-  const domains = [];
-  for (const rawLine of text.split("\n")) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("!") || line.startsWith("[")) continue;
-    const m = KEES_RULE_RE.exec(line);
-    if (m) domains.push(m[1].toLowerCase());
-  }
-  return domains;
-}
-
-async function readRaw(source) {
-  try { return (await readRawSource(source, { fetch: SHOULD_FETCH })).toString("utf8"); }
-  catch (e) { didNotRun(e.message); }
-  return "";                                         // unreachable (didNotRun exits)
-}
 
 function buildMergedList(listResults, isAlreadyCovered) {
   const merged = new Map();
@@ -132,23 +92,10 @@ async function main() {
 
   const isAlreadyCovered = (domain) => SuspiciousDomains.lookup(domain) !== null || RiskyHostingSites.lookup(domain) !== null;
 
-  const dyndnsText = await readRaw(SOURCES.HAGEZI_DYNDNS);
-  const hosterText = await readRaw(SOURCES.HAGEZI_HOSTER);
-  const keesText   = await readRaw(SOURCES.KEES_SUSPICIOUS);
-
-  const dyndnsDomains = parseHageziOnlyDomains(dyndnsText);
-  const hosterDomains = parseHageziOnlyDomains(hosterText);
-  const keesDomains   = parseKeesSuspicious(keesText);
-
-  for (const [name, domains] of [["HaGeZi-DynDNS", dyndnsDomains], ["HaGeZi-Hoster", hosterDomains], ["Kees-Suspicious", keesDomains]]) {
-    if (domains.length < MIN_PER_LIST) refuse(`${name}: parsed only ${domains.length} domains — expected hundreds+ (format may have changed upstream)`);
-  }
-
-  const { merged, stats } = buildMergedList([
-    { sourceKey: "HAGEZI_DYNDNS",   domains: dyndnsDomains },
-    { sourceKey: "HAGEZI_HOSTER",   domains: hosterDomains },
-    { sourceKey: "KEES_SUSPICIOUS", domains: keesDomains },
-  ], isAlreadyCovered);
+  let listResults;
+  try { listResults = await readSourceDomains({ fetch: SHOULD_FETCH }); }
+  catch (e) { if (e.refused) refuse(e.message); didNotRun(e.message); }
+  const { merged, stats } = buildMergedList(listResults, isAlreadyCovered);
 
   for (const [key, s] of Object.entries(stats)) {
     console.log(`  ${SOURCES[key].tag.padEnd(16)} ${s.total} total  →  ${s.alreadyCovered} already covered  →  ${s.new} new`);
