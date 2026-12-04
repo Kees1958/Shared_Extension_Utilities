@@ -4,14 +4,11 @@ These rules apply to **every** extension: 3P Matrix (3PM), Safe Surfing Sentinel
 3D Matrix Evolution (3DM) and uBlock Dynamic (uBD). They are the owner's standing decisions. Where a full manual
 below says something different, **this file wins**.
 
-The full manuals (detailed rules with their numbers, such as C21 or B4):
-- [`Xplainer_Programming_principles_audit.md`](Xplainer_Programming_principles_audit.md): 3PM, SSS, DS and 3DM
-  (PDF: `3P-Matrix-Programming-Principles-v24.pdf`).
-- [`Xplainer_Programming_principles_conscript.md`](Xplainer_Programming_principles_conscript.md): uBD
-  (PDF: `Engineering_Manual_v15.pdf`).
-
-The two manuals started as one text and have since grown apart. Some rule numbers mean different rules in the two
-(for example C48–C53). Merging them into one manual is open work for the owner (see README, "Open work").
+The full manual (detailed rules with their numbers, such as C21 or B4):
+[`PROGRAMMING_PRINCIPLES.md`](PROGRAMMING_PRINCIPLES.md) — one manual for every extension, merged on 2026-12-04 from
+the 3PM-family manual (v24) and the uBD manual (v15). The 3PM numbers are kept; Appendix A lists the uBD numbers that
+changed (C48–C59, for code comments that cite them) and the one 3PM number that moved (A10 → A11). The two old manuals
+and their PDFs stay next to it, marked superseded, for reference only.
 
 Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its own extra rules, and a link here.
 
@@ -27,6 +24,9 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
 - **After a functional change, the UI and hover texts must still match it**, in every extension that shows it.
 
 ## Code
+- **Newest Chrome only** (owner 2026-12-04). No code for older Chrome versions — no feature checks with fallbacks,
+  no compatibility shims. A new Chrome feature is used as soon as it exists; `minimum_chrome_version` follows the
+  newest feature used (manual C60).
 - **Structured, modular code.** One module, one job.
 - **All variables, switches and magic numbers in one place**, with a clear comment. No hard-coded values, in tests
   too.

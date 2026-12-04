@@ -4,7 +4,7 @@ What Kees1958's browser extensions have in common, kept in one place:
 
 - **Data lists**: made here once, and copied by 3P Matrix, Safe Surfing Sentinel, DownloadSentinel and 3D Matrix
   Evolution.
-- **Programming principles**: the family rules and the two full manuals ([`principles/`](principles/)).
+- **Programming principles**: the family rules and the one full manual ([`principles/`](principles/)).
 
 Started on 2026-12-04. The lists and their tools came from 3P Matrix 5.2.1, the principles from 3P Matrix and
 uBlock Dynamic.
@@ -21,7 +21,7 @@ uBlock Dynamic.
 | `sources/data-sources.json` | The register: every list, what it is, source, licence, tool, snapshot, date, review |
 | `exports/builtin-whitelist.json` | The built-in whitelist as JSON, for uBlock Dynamic and DownloadSentinel reviews |
 | `tools/` | The builders, the checks, `sync-shared-lists.mjs` (the master copy of the extensions' sync tool), `protect-repos.sh` |
-| `principles/` | `FAMILY_RULES.md` (every extension; wins where the manuals differ) and the two full manuals |
+| `principles/` | `FAMILY_RULES.md` (every extension; wins where the manual differs) and `PROGRAMMING_PRINCIPLES.md` (the one full manual; the two old manuals are kept, superseded) |
 
 ## How an extension uses the lists
 
@@ -77,17 +77,11 @@ A review means Claude proposes changes and the owner approves them. After that, 
 `sync-shared-lists.mjs --check` fails.
 
 ## Open work (2026-12-04)
-- **Tag `lists-2026.12.04`** (commit `442f879`, the first lists release) could not be pushed from Claude's session.
-  The extensions record the commit, so nothing depends on the tag.
+- **Tags `lists-2026.12.04`** (commit `442f879`) **and `lists-2026.12.04-2`** (commit `6e9fe4a`) could not be pushed from
+  Claude's session. The extensions record the commit, so nothing depends on the tags.
 - **uBlock Dynamic's release tool still makes three zips** (extension, tools, docs). The family rule is one zip.
-- **Merge the two manuals into one.** They share most rules, but some numbers mean different rules (C48–C53). This
-  needs the owner's choice of numbering.
 - **Abused-TLD rating:** the rating code still reads only the 27-score table. The decision is "HaGeZi's list plus
   these scores as extra weight".
 - **Rename** the `SuspiciousDomains` module to "risky platforms" in the code of 3PM, SSS and DS. Today only the
   register uses the new name.
-- **Suspicious-domains block list misses 15 hosts** that HaGeZi DynDNS or your own list contain (`duckdns.org`,
-  `ddns.net`, `hopto.org`, `zapto.org`, `glitch.me` …). HostList leaves out every host in the risky-platforms table
-  to avoid double counting. Its domain names are the block list, so these hosts are rated but never blocked. Owner
-  decision needed.
 - **Licence of this repository:** none chosen yet.

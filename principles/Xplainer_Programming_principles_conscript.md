@@ -1,5 +1,8 @@
 # Chrome MV3 Extension — Engineering Manual
 
+> **Superseded on 2026-12-04 by [PROGRAMMING_PRINCIPLES.md](PROGRAMMING_PRINCIPLES.md)** — the merged manual for
+> every extension. This file is kept for reference only; do not edit it. Old → new rule numbers: its Appendix A.
+
 > **Shared copy (2026-12-04):** this manual now lives in `Shared_Extension_Utilities/principles/`. The family-wide
 > rules in [FAMILY_RULES.md](FAMILY_RULES.md) come first and win where this text differs.
 
