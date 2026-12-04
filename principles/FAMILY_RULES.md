@@ -33,6 +33,12 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
 - **Guards that initialise, clear and release** every resource (memory, timers, storage).
 - **Reuse proven solutions** (C21): look for how another extension of the family already solves it before inventing.
 
+- **Never run with an old service worker** (owner 2026-12-04). An unpacked extension whose folder is overwritten keeps
+  its old service worker until it is reloaded, while its pages load the new files. Every extension's popup (and other
+  pages that talk to the worker) compares the manifest version on disk with the version the worker reports
+  (`workerVersion` in its answer) and reloads the extension when they differ — `ui/stale-worker.js`, the same file in
+  every extension (first in 3D Matrix Evolution).
+
 ## Data lists — `Shared_Extension_Utilities` (owner 2026-12-04)
 - **Every data list is made in one place:** the `Shared_Extension_Utilities` repository (lists, their sources and
   the tools that build them). An extension never builds or edits a list.
