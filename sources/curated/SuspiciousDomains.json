@@ -14,11 +14,11 @@
   "freedns.afraid.org": 85,
   "redirectme.net": 85,
   "ddns.me": 80,
-  "workers.dev": 85,
-  "pages.dev": 85,
+  "workers.dev": 90,
+  "pages.dev": 90,
   "github.io": 75,
-  "netlify.app": 75,
-  "vercel.app": 75,
+  "netlify.app": 80,
+  "vercel.app": 85,
   "onrender.com": 75,
   "fly.dev": 70,
   "firebaseapp.com": 70,
@@ -46,5 +46,7 @@
   "t.me": 55,
   "telegram.org": 40,
   "raw.githack.com": 75,
-  "jsdelivr.net": 35
+  "jsdelivr.net": 35,
+  "lovable.app": 70,
+  "web.core.windows.net": 65
 }

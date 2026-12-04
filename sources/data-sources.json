@@ -98,17 +98,18 @@
       "source": "curated (sources/curated/SuspiciousDomains.json)",
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
-      "entries": 48,
-      "updatedAt": "2026-11-03",
+      "entries": 50,
+      "updatedAt": "2026-12-04",
       "title": "Risky platforms",
       "reviewOn": "major",
       "reviewedForMajor": {
-        "3P Matrix": 5,
+        "3P Matrix": 6,
         "Safe Surfing Sentinel": 2,
         "DownloadSentinel": 3,
         "3D Matrix Evolution": 1
       },
-      "_note": "Not the 'suspicious domains' block list (data/scam-host-list.js, HostList's domains). HostList leaves out every domain in this table and in RiskyHostingSites (no double counting), so the two never overlap. At the next review: check merging with RiskyHostingSites and UrlShorteners."
+      "_note": "Not the 'suspicious domains' block list (data/scam-host-list.js, HostList's domains). HostList leaves out every domain in this table and in RiskyHostingSites (no double counting), so the two never overlap. At the next review: check merging with RiskyHostingSites and UrlShorteners.",
+      "lastReview": "2026-12-04 — 3P Matrix 6.0.0, owner approved Claude's proposal (Extensions project doc claude/lists-review-6.0.0-proposal.md; evidence: Interisle / Cybercrime Information Center May 2025–Apr 2026, Fortra, Kaseya, Cloudflare, Sublime 2026)"
     },
     "suspicious-tlds": {
       "what": "Risk scores for abused TLDs — the owner's enrichment of HaGeZi's abused-TLD list (data/spam-tlds.js), used for rating sites and downloads",
@@ -117,16 +118,17 @@
       "source": "curated (sources/curated/SuspiciousTlds.json)",
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
-      "entries": 27,
-      "updatedAt": "2026-11-03",
+      "entries": 38,
+      "updatedAt": "2026-12-04",
       "reviewOn": "major",
       "reviewedForMajor": {
-        "3P Matrix": 5,
+        "3P Matrix": 6,
         "Safe Surfing Sentinel": 2,
         "DownloadSentinel": 3,
         "3D Matrix Evolution": 1
       },
-      "_note": "Owner decision 2026-12-04: HaGeZi's list is the base for rating too; these 27 scores are extra weight. 6 of them are not in HaGeZi's list (xyz, live, digital, solutions, email, info). The rating code still reads only this table — switching it to 'HaGeZi + this weight' is open work."
+      "_note": "Owner decision 2026-12-04: HaGeZi's list is the base for rating too; these scores are extra weight. 6 of them are not in HaGeZi's list (xyz, live, digital, solutions, email, info). 2026-12-04 review: 27 → 38 scores. The rating code still reads only this table — switching it to 'HaGeZi + this weight' is open work.",
+      "lastReview": "2026-12-04 — 3P Matrix 6.0.0, owner approved Claude's proposal (Extensions project doc claude/lists-review-6.0.0-proposal.md; evidence: Interisle / Cybercrime Information Center May 2025–Apr 2026, Fortra, Kaseya, Cloudflare, Sublime 2026)"
     },
     "risky-hosting-sites": {
       "what": "User-upload / file-sharing platforms with a risk score",
@@ -136,7 +138,7 @@
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
       "entries": 59,
-      "updatedAt": "2026-11-03"
+      "updatedAt": "2026-12-04"
     },
     "url-shorteners": {
       "what": "URL-shortener domains (informational signal)",
@@ -146,7 +148,7 @@
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
       "entries": 20,
-      "updatedAt": "2026-11-03"
+      "updatedAt": "2026-12-04"
     },
     "scam-host-list": {
       "title": "Suspicious domains (block list)",
