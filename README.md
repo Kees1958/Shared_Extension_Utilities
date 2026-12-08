@@ -13,7 +13,7 @@ uBlock Dynamic.
 
 | Folder / file | What it holds |
 |---|---|
-| `lists/data/` | Finished data modules the extensions copy (abused TLDs, suspicious domains, built-in whitelist, local network, active-threat hosts, safer regions incl. borders/time zones/EU members, messaging bots) |
+| `lists/data/` | Finished data modules the extensions copy (abused TLDs, suspicious domains, built-in whitelist, local network, active-threat hosts, known-attack signs, safer regions incl. borders/time zones/EU members, messaging bots) |
 | `lists/util/` | Finished list modules (`<Name>.default.js`) the extensions copy. Also six reader modules the builders need to run (`BloomFilter.js`, `UrlUtils.js`, `PublicSuffixList.js`, `LazyJson.js`, `SuspiciousDomains.js`, `RiskyHostingSites.js`); extensions never copy these from here |
 | `lists.json` | The lists release: version, a sha256 per list, and the review state. The extensions' sync tool reads it |
 | `sources/curated/` | The hand-scored tables and the never-block exceptions (owner-maintained) |

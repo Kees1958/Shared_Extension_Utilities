@@ -22,6 +22,7 @@ const STEPS = Object.freeze([
   ["build-country-geo.mjs", "--check"],
   ["test-dnr-filter.mjs"],
   ["check-whitelist.mjs"],
+  ["check-known-attack-signs.mjs"],                                   // 2026-12-08: deep check on suspicion
   ["check-list-freshness.mjs"],
   ["build-manifest.mjs", "--check"]
 ]);

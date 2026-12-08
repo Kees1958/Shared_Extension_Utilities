@@ -215,6 +215,18 @@
       "tool": null,
       "source": "hand-maintained in this repository",
       "licence": "n/a — this project"
+    },
+    "known-attack-signs": {
+      "what": "Signs of known web attacks (skimmers, injected loaders, hijacked script CDNs) from public incident reports, for the deep check on suspicion (hand-maintained)",
+      "file": "data/known-attack-signs.js",
+      "tool": null,
+      "source": "hand-maintained in this repository from the public reports named in each entry's `sources`",
+      "licence": "n/a — this project (indicators are facts from the cited public reports)",
+      "reviewOn": "major",
+      "reviewedForMajor": {
+        "3P Matrix": 6,
+        "Safe Surfing Sentinel": 2
+      }
     }
   }
 }
