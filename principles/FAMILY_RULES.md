@@ -51,6 +51,14 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
   `sources/data-sources.json`). Today these are the abused-TLD scores and the risky-platforms table.
 
 ## Releases and GitHub (owner 2026-12-04)
+- **Always start from the latest on GitHub** (owner 2026-12-08). Never assume the local copy is current. Before any
+  work, and again before setting a version number or zipping:
+  1. Fetch ALL branches: `git fetch origin '+refs/heads/*:refs/remotes/origin/*'` (a fetch of one branch does not count).
+  2. Compare `origin/main` with the working branch; if `main` has commits the branch lacks, merge `main` in first.
+  3. Take the next version number from the highest version on GitHub (`main` and every branch), never from the local
+     copy, a changelog draft or memory.
+  Real incident 2026-12-08: 6.1.1 / 2.2.1 were released on `main` from another session; the local fetch only fetched
+  `next-version-2`, so the same numbers were used again for different zips, without the released ClickFix work.
 - **One release zip per extension:** `<name>-<version>-extension.zip`. The word "extension" and the version are in
   the file name only. Inside is ONE folder without the version (for example `3P-Matrix/`), never a flat zip.
 - **Docs and tools are not zipped.** They live on GitHub only. Docs stay out of the extension, so a list-only update
