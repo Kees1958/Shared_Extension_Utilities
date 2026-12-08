@@ -19,9 +19,9 @@
       "updateOn": "refresh",
       "source": "https://publicsuffix.org/list/public_suffix_list.dat",
       "licence": "MPL 2.0 — Public Suffix List (Mozilla)",
-      "sourceRelease": "snapshot sha256:09b3c0478885",
-      "entries": 3559,
-      "updatedAt": "2026-11-29",
+      "sourceRelease": "snapshot sha256:fed4bbcb654c",
+      "entries": 3615,
+      "updatedAt": "2026-12-08",
       "sameSnapshotAs": "public-suffix-list"
     },
     "rdap-cctlds": {
@@ -33,7 +33,7 @@
       "licence": "IANA public registry data",
       "sourceRelease": "2026-10-22T23:00:04Z",
       "entries": 73,
-      "updatedAt": "2026-11-29"
+      "updatedAt": "2026-12-08"
     },
     "abused-tlds": {
       "what": "HaGeZi 'The World's Most Abused TLDs' — 3P scripts/frames blocked from level 2 up; first-party visit = heuristics signal only (core/site-scorer.js SPAM_TLDS check)",
