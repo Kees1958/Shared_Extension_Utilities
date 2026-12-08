@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.08-3",
+  "version": "2026.12.08-4",
   "files": {
     "data/active-threat-hosts.js": "eba8ea6cbbf4b9bdcd78c51838872bd1de52562fab42c748d49bf3ac2d87f857",
     "data/builtin-domains.js": "62996ec731329975b23333438099318cc982713f2398ebf15ede730cf2f8807b",
@@ -8,19 +8,19 @@
     "data/known-attack-signs.js": "aabb14206bad66f8fc0705ab42a6a2442de5adeca620b8107c0aecd2836c18fd",
     "data/messaging-bot-channels.js": "cc3693db026023414e4fc176951440c39f9ba1f55daaf3cb813bab1fbba9ffb8",
     "data/network-data.js": "bf499afde9dcfc706d331fe73672af6b64725f05cf02c0e956e801f1384e29e0",
-    "data/scam-host-list.js": "7c8c6cc0d25544f356b099997cb7b644a747fe2a5d2837b621690eb9971d2513",
+    "data/scam-host-list.js": "500e5dea1f1aa5bf7a3871b33e526608f318045274029846dc3e37300a25705a",
     "data/spam-tlds.js": "be721e2fd8de1dcf8aeae2c5ccbdb3b727e648469b731987f9ad2525e32af8e2",
     "data/tld-constants.js": "a9ab3bf05e1f9d2f14df2c110f6b2fa5ea603923777c721354529fc7c10568bb",
     "util/Brands.default.js": "b1cb80e90d044df50a586e6d110665bae6432e8369254cdfab11b5c8d823f7be",
     "util/GovSuffixes.default.js": "911c0c0c6c3b3905fc9b45c035dadf211f18343340c797a77b6366dfe8ec9003",
-    "util/HostList.default.js": "5c14bd68b967520dfd4567a17a133602610c06514d78902210c64f5763d5f7f7",
+    "util/HostList.default.js": "557e154df3ffb2233a434b9a165f1fe42bd9a66fd327f4eca547d64ddeafbabc",
     "util/PlatformSuffixes.default.js": "fc9829fd52bbd514580bddd2ba3fb7dbd599a86c6e75edc6b2b3230fa7d71b9f",
-    "util/PublicSuffixList.default.js": "11176cae2520c2771da0d14029e57c17421612dbc71148741a6892b090976d7e",
+    "util/PublicSuffixList.default.js": "72b4579496fb81d20a18d58326ab6530fed4cbe164df2a6a20efa7af8b899837",
     "util/RdapCctlds.default.js": "c3d42d4dc2d2fb27379c5b11b1bd9493d5b7e8f0a25d3c63913cd921baf5fda2",
     "util/RiskyHostingSites.default.js": "032e27e13aa67355af9e5735ed257c6082276aba0c8f9dadba264c58e438794e",
     "util/SuspiciousDomains.default.js": "8f8842d102b975e0dab335a960b97da9b13731384a9bba28e34fb5514fbc6676",
     "util/SuspiciousTlds.default.js": "ff98333e5a043b76e1766faa38bedbb93cd3e763995a98963f6ca59a39575f03",
-    "util/TopSitesFilter.default.js": "52695367050329a7ca155f165e8b94ef661352d37d8f2b2a42e594b9c113d423",
+    "util/TopSitesFilter.default.js": "19973220be794f1569192dea4f55da1160d47975eb50d6587f5a8824b0bcbbc4",
     "util/UrlShorteners.default.js": "ddaca56fe466ed3c528369670f3c524696de59080f875d20132498f7ae5d2146"
   },
   "review": {

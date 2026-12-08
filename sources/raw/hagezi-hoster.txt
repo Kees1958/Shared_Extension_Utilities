@@ -7,10 +7,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 28 Nov 2026 23:15 UTC
-# Version: 2026.1128.2315.24
+# Last modified: 07 Dec 2026 22:56 UTC
+# Version: 2026.1207.2256.48
 # Syntax: Domains (without subdomains)
-# Number of entries: 1403
+# Number of entries: 1401
 #
 one4u.0lx.net
 ipfs.eth.aragon.network
@@ -83,9 +83,9 @@ ishg.za.com
 000free.us
 000nethost.com
 000space.com
-000webapp.com
 000webhost.com
 000webhost.info
+000webhostapp.com
 00author.com
 00freehost.com
 00freeweb.com
@@ -197,6 +197,7 @@ ishg.za.com
 9down.com
 9gb.de
 9k.com
+9vpsta1.com
 a.gp
 a-loch.de
 a0001.net
@@ -224,10 +225,10 @@ abwechslungsreiches.de
 ac-page.com
 ac6.de
 admarketlocation.com
+aeonjp.shop
 aeza.network
 ag.gp
 ag0rcgwjv5.com
-airset.com
 al6.de
 alavps.com
 alboompro.com
@@ -255,7 +256,6 @@ asia.gp
 asset-cdn.dev
 at.cr
 at.st
-atsnx.com
 atspace.biz
 atspace.com
 atspace.org
@@ -272,7 +272,6 @@ azl.one
 b.gp
 b12sites.com
 b2b.lc
-bakoweb.com
 ballern.de
 bandungberita.com
 bappy.com
@@ -299,7 +298,6 @@ biz.ps
 biz.tc
 blackapplehost.com
 blackblogs.org
-blatnet.com
 blinkweb.com
 blltly.com
 blog.lc
@@ -324,8 +322,6 @@ blogspot.com
 blogspot.cz
 blogspot.de
 blogspot.dk
-blogspot.es
-blogspot.eu
 blogspot.fi
 blogspot.fr
 blogspot.gr
@@ -493,6 +489,7 @@ cyberbree.com
 cyberfight.de
 cz.cc
 cz.gp
+czweb.org
 d.gp
 d3l.de
 da.cx
@@ -550,12 +547,10 @@ edgeone.app
 edgeone.dev
 edoctransfer.com
 edu.eu
-educatorpage.com
 educatorpages.com
 efacturas.net
 eg.gp
 ehaitao.com
-electronicfiles.net
 elementfx.com
 emochila.com
 emyspot.com
@@ -583,7 +578,6 @@ eur.lc
 euro.lc
 europa.lc
 ev.de
-events-games.com
 ewp.live
 exactpages.com
 ez-sites.ws
@@ -606,7 +600,6 @@ filecache.de
 filedropper.com
 filelu.com
 files.bz
-fileurls.com
 filme.lc
 financecryptoworld.com
 firearms.com
@@ -673,7 +666,9 @@ fun.gg
 fun.pe
 fun5.de
 fw.bz
+fwb4me.us
 fwh.is
+gajukogyxywahu.com
 gakken.shop
 galeon.com
 game.lc
@@ -682,6 +677,7 @@ gaming.lc
 gearhostpreview.com
 genblogger.com
 getenjoyment.net
+getfile.biz
 getresponsesite.com
 gg123.vip
 gilde.in
@@ -692,6 +688,7 @@ gmz.cc
 godaddysites.com
 gofreeserve.com
 gomix.me
+googletagmanagers.com
 gr.gp
 gr.kg
 gr-site.com
@@ -709,6 +706,7 @@ h.gp
 han.gl
 hanefra7bikiemta.com
 hardbin.com
+harise.shop
 hase.in
 hashnode.dev
 healthyemployee.me
@@ -724,6 +722,7 @@ hostedforfree.com
 hostfree.pw
 hostingersite.com
 hostingsiteforfree.com
+hostland.pro
 hot.lc
 hotfile.com
 hotshare.net
@@ -764,6 +763,7 @@ inbox24.eu
 inbox24.net
 inbox24.org
 infinityfree.me
+infinityfree.net
 infinityfreeapp.com
 info.cm
 info.nu
@@ -832,7 +832,6 @@ klammert.de
 konubinix.eu
 kortlink.dk
 kr.gp
-kraftonevent.com
 kre.cc
 kro.kr
 kulichki.net
@@ -869,6 +868,7 @@ llink.to
 lmy.de
 lnk.do
 lnk.ink
+lnk.ua
 lnkz.at
 loca.lt
 localhost.run
@@ -907,7 +907,6 @@ microsoftaistories.com
 microsoftfiles.live
 migly.in
 mihanblog.com
-mindnmagick.com
 mirorii.com
 mit-wenig-geld.de
 mixh.jp
@@ -915,7 +914,6 @@ mixturecloud.com
 mmm.page
 mobi.ps
 mobinteg.com
-moneyash.top
 moy.kr
 mp3.cr
 muf.mobi
@@ -965,12 +963,12 @@ netten.ru
 netz.tl
 newmail.ru
 nexgenelectricct.com
-nexmicrosystems.com
 nftstorage.link
 ngrok-free.app
 ngrok-free.dev
 nicepage.io
 nichesite.org
+nikoha.shop
 nl.gp
 nl.kg
 noads.biz
@@ -988,6 +986,7 @@ o-link.top
 o-r.kr
 of-love.de
 officialsitebuilder.com
+ogj.cc
 ohw.tf
 omas.in
 on.gp
@@ -1011,7 +1010,6 @@ opent2.com
 opisial.com
 orgfree.com
 orgsites.com
-os.md
 oundhertobeconsist.org
 over-blog.com
 own-free-website.com
@@ -1082,8 +1080,6 @@ qzz.io
 r.gp
 r-e.kr
 radiola.club
-rapidshare.com
-rapidshare.de
 rapidshare.se
 ravencoinipfs-gateway.com
 re2.de
@@ -1173,6 +1169,7 @@ start.lc
 start.page
 staticrun.app
 storacha.link
+stormhoster.com
 stormloader.com
 stormpages.com
 studio.site
@@ -1186,6 +1183,7 @@ sxx.in
 sylu.cc
 sylu.net
 synergize.co
+systemsecurenow.icu
 t.gp
 t35.com
 talk4fun.net
@@ -1199,11 +1197,13 @@ temp.sh
 tempisite.com
 temporary.site
 temporary-demo.site
+temu-jp.shop
 tentbuildingservices.eu
 test.lc
 testingnow.me
 th.gp
 thd.cc
+the-finance-world.com
 thoughtlanes.net
 tiiny.host
 tiiny.io
@@ -1239,7 +1239,6 @@ turkish.lc
 tutorial-blog.net
 tw.gp
 tw1.ru
-twilight.ws
 twilightparadox.com
 u.gp
 ua.gp
@@ -1314,7 +1313,6 @@ wapka.site
 wapka.store
 wapka.top
 wapka.website
-wavesnetwork.dev
 web.gg
 web.pe
 web-chat.eu
