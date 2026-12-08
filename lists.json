@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.04-4",
+  "version": "2026.12.08",
   "files": {
     "data/active-threat-hosts.js": "eba8ea6cbbf4b9bdcd78c51838872bd1de52562fab42c748d49bf3ac2d87f857",
-    "data/builtin-domains.js": "11f8b29312a6c6652f063e93061c64102952acecc687e8ffe22b385c4bac4fe6",
+    "data/builtin-domains.js": "62996ec731329975b23333438099318cc982713f2398ebf15ede730cf2f8807b",
     "data/country-data.js": "d74f3327b51bdba53217ac55178a248c2831a6f78c8490cd39336fc8fb22f6fe",
     "data/country-geo.js": "6f5c75646f31fd9ee9938b8582e0f4d232899984e1a44a05c61da14cfbe6cd35",
     "data/messaging-bot-channels.js": "cc3693db026023414e4fc176951440c39f9ba1f55daaf3cb813bab1fbba9ffb8",
