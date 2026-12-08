@@ -227,6 +227,14 @@
         "3P Matrix": 6,
         "Safe Surfing Sentinel": 2
       }
+    },
+    "wallet-words": {
+      "what": "The 2,048 English words of wallet recovery phrases (BIP-39), for the recovery-phrase warning",
+      "file": "data/wallet-words.js",
+      "tool": null,
+      "source": "BIP-39 English wordlist (bitcoin/bips bip-0039/english.txt) via npm bip39 3.x src/wordlists/english.json",
+      "licence": "ISC (npm bip39); the wordlist is part of the BIP-39 standard",
+      "reviewOn": "never"
     }
   }
 }

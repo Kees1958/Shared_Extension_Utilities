@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.08-4",
+  "version": "2026.12.08-5",
   "files": {
     "data/active-threat-hosts.js": "eba8ea6cbbf4b9bdcd78c51838872bd1de52562fab42c748d49bf3ac2d87f857",
     "data/builtin-domains.js": "62996ec731329975b23333438099318cc982713f2398ebf15ede730cf2f8807b",
@@ -11,6 +11,7 @@
     "data/scam-host-list.js": "500e5dea1f1aa5bf7a3871b33e526608f318045274029846dc3e37300a25705a",
     "data/spam-tlds.js": "be721e2fd8de1dcf8aeae2c5ccbdb3b727e648469b731987f9ad2525e32af8e2",
     "data/tld-constants.js": "a9ab3bf05e1f9d2f14df2c110f6b2fa5ea603923777c721354529fc7c10568bb",
+    "data/wallet-words.js": "bbdad09bd0239e46d3e9e6c5c6b5bd46038c63f835257b95c0607259a74c5286",
     "util/Brands.default.js": "b1cb80e90d044df50a586e6d110665bae6432e8369254cdfab11b5c8d823f7be",
     "util/GovSuffixes.default.js": "911c0c0c6c3b3905fc9b45c035dadf211f18343340c797a77b6366dfe8ec9003",
     "util/HostList.default.js": "557e154df3ffb2233a434b9a165f1fe42bd9a66fd327f4eca547d64ddeafbabc",
@@ -30,6 +31,10 @@
         "3P Matrix": 6,
         "Safe Surfing Sentinel": 2
       }
+    },
+    "data/wallet-words.js": {
+      "reviewOn": "never",
+      "reviewedForMajor": {}
     },
     "util/SuspiciousDomains.default.js": {
       "reviewOn": "major",
