@@ -53,8 +53,7 @@ export const KNOWN_ATTACKS = Object.freeze([
       ["host", "l7bcsnwc7nzr3uo.icu"], ["host", "q1ls1ho9x7wsxlu.icu"], ["host", "ios-hack.icu"],
       ["marker", "1688360"],
       ["endpoint", "/hit.php"], ["endpoint", "/card.php"], ["endpoint", "/jiujiu888/index.js"],
-      ["global", "_k7"], ["global", "_qxc"], ["global", "_shot"], ["global", "_cc"],
-      ["storage", "session:cc_"]
+      ["global", "_k7"], ["global", "_qxc"], ["global", "_shot"]
     ]
   },
   {
