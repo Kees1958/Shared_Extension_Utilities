@@ -21,6 +21,9 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
   shown as a proposal first and built only after the owner says yes. Real incident 2026-12-09: asked to "add an
   explanation line" to the site warning, Claude chose the wording, the extra level text and SSS as well, and started
   building and testing without showing the proposal first.
+- **No coding until the design is agreed** (owner 2026-12-09, hard rule). Order: discuss → design (written to the
+  project docs) → the owner explicitly agrees → only then code, checks and tests. No code edits, no test runs, no
+  "quick prototype" before that agreement — not even locally, not even to try something out.
 - **Ask before zipping.** Never make a release zip without the owner asking for it.
 - **No version number until a zip is asked for.** Work done after the last zip is "Next version" (changelogs, code
   comments). The number is set (manifest, package.json, changelog headings) only when the owner asks for the zip.
