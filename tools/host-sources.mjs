@@ -17,7 +17,7 @@
 
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { readRawSource } from "./list-modules.mjs";
+import { readRawSource, HOST_RE } from "./list-modules.mjs";
 import { CURATED_DIR } from "./repo-layout.mjs";
 
 // ── Settings (one place) ─────────────────────────────────────────────────────
@@ -48,7 +48,8 @@ function parseHageziOnlyDomains(text) {
   for (const rawLine of text.split("\n")) {
     const line = rawLine.trim();
     if (!line || line.startsWith(COMMENT_HASH)) continue;
-    domains.push(line.toLowerCase());
+    const host = line.toLowerCase();
+    if (HOST_RE.test(host)) domains.push(host);              // security review L4: a junk line never ships
   }
   return domains;
 }
@@ -60,7 +61,7 @@ function parseKeesSuspicious(text) {
     const line = rawLine.trim();
     if (!line || line.startsWith(COMMENT_BANG) || line.startsWith(SECTION_OPEN)) continue;
     const m = KEES_RULE_RE.exec(line);
-    if (m) domains.push(m[1].toLowerCase());
+    if (m && HOST_RE.test(m[1].toLowerCase())) domains.push(m[1].toLowerCase());   // L4: same host shape
   }
   return domains;
 }

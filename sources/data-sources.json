@@ -137,8 +137,8 @@
       "source": "curated (sources/curated/RiskyHostingSites.json)",
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
-      "entries": 59,
-      "updatedAt": "2026-12-04"
+      "entries": 58,
+      "updatedAt": "2026-12-09"
     },
     "url-shorteners": {
       "what": "URL-shortener domains (informational signal)",

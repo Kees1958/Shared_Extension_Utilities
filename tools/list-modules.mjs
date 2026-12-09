@@ -49,6 +49,11 @@ const JSON_INDENT = 2;
 const SNAPSHOT_HASH = "sha256";
 const SNAPSHOT_ID_LENGTH = 12;                              // hex chars of the snapshot fingerprint
 export { RAW_DIR };                                          // cached upstream files, sources/raw/ (one per source)
+// Security review L4/L5 (2026-12-09): one host-name shape for every list (curated AND downloaded), and limits on every
+// upstream download — a stalled server cannot hang a build, an over-long answer cannot fill memory.
+export const HOST_RE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+const RAW_FETCH_TIMEOUT_MS = 60000;                         // whole exchange: request, headers and body
+const RAW_MAX_BYTES = 64 * 1024 * 1024;                     // the largest upstream list is a few MB
 export const FETCH_FLAG = "--fetch";
 // The ONE Public Suffix List snapshot: read by update-psl.mjs (owner — refreshes it with --fetch) and by
 // update-domain-age-lists.mjs (PRIVATE section) — both shipped PSL-derived lists come from one release.
@@ -141,11 +146,23 @@ export async function readRawSource(source, { fetch: refetch = false } = {}) {
 
 // Downloads one upstream file into memory; the size guard applies before anything uses it.
 async function downloadRawSource(source) {
-  let res;
-  try { res = await fetch(source.url); }
-  catch (e) { throw new Error(`${source.tag}: download failed (${e.message}) from ${source.url} — on-demand sources need network access`); }
-  if (!res.ok) throw new Error(`${source.tag}: download failed (HTTP ${res.status}) from ${source.url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), RAW_FETCH_TIMEOUT_MS);
+  let buf;
+  try {
+    const res = await fetch(source.url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`${source.tag}: download failed (HTTP ${res.status}) from ${source.url}`);
+    const declared = Number(res.headers.get("content-length"));
+    if (Number.isFinite(declared) && declared > RAW_MAX_BYTES) throw new Error(`${source.tag}: download larger than ${RAW_MAX_BYTES} bytes`);
+    buf = Buffer.from(await res.arrayBuffer());
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error(`${source.tag}: download timed out after ${RAW_FETCH_TIMEOUT_MS} ms from ${source.url}`);
+    if (e.message && e.message.startsWith(source.tag)) throw e;
+    throw new Error(`${source.tag}: download failed (${e.message}) from ${source.url} — on-demand sources need network access`);
+  } finally {
+    clearTimeout(timer);                                   // released on every path
+  }
+  if (buf.length > RAW_MAX_BYTES) throw new Error(`${source.tag}: download larger than ${RAW_MAX_BYTES} bytes`);
   if (buf.length < source.minBytes) throw new Error(`${source.tag}: download implausibly small (${buf.length} bytes)`);
   return buf;
 }

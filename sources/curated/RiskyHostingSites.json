@@ -1,143 +1,249 @@
 [
   {
     "host": "raw.githubusercontent.com",
-    "score": -10,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "release-assets.githubusercontent.com",
-    "score": -10,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
+  },
+  {
+    "host": "github.com",
+    "score": -70,
+    "exact": true,
+    "kind": "pages",
+    "filePaths": [
+      "releases/download",
+      "raw",
+      "archive"
+    ],
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "codeload.github.com",
-    "score": -10,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "objects.githubusercontent.com",
-    "score": -10,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "media.githubusercontent.com",
-    "score": -10,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
+  },
+  {
+    "host": "gist.githubusercontent.com",
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "gitlab.com",
     "score": -15,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "filePaths": [
+      "-/raw",
+      "-/archive",
+      "uploads"
+    ],
+    "barrier": "email-flagged",
+    "checked": "2026-12-09"
   },
   {
     "host": "bitbucket.org",
     "score": -15,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "filePaths": [
+      "raw",
+      "downloads",
+      "get"
+    ],
+    "barrier": "email",
+    "checked": "2026-12-09"
   },
   {
     "host": "codeberg.org",
     "score": -15,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "filePaths": [
+      "raw",
+      "archive",
+      "releases/download"
+    ]
   },
   {
     "host": "sourceforge.net",
     "score": -25,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "filePaths": [
+      "files"
+    ],
+    "check": "scanned",
+    "checked": "2026-12-09"
   },
   {
     "host": "downloads.sourceforge.net",
     "score": -25,
-    "exact": true
+    "exact": true,
+    "kind": "uploads",
+    "check": "scanned",
+    "checked": "2026-12-09"
   },
   {
     "host": "sourceforge.io",
     "score": -25,
-    "exact": false
+    "exact": false,
+    "kind": "uploads",
+    "check": "scanned",
+    "checked": "2026-12-09"
   },
   {
     "host": "cdn.discordapp.com",
-    "score": -20,
-    "exact": true
+    "score": -55,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email-flagged",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "media.discordapp.net",
-    "score": -20,
-    "exact": true
+    "score": -55,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email-flagged",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "attachments.discord.com",
-    "score": -20,
-    "exact": true
+    "score": -55,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email-flagged",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "dl.dropboxusercontent.com",
-    "score": -15,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "dl.dropbox.com",
-    "score": -15,
-    "exact": true
+    "score": -70,
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "mega.nz",
-    "score": -45,
-    "exact": false
+    "score": -70,
+    "exact": false,
+    "kind": "pages",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "mega.co.nz",
-    "score": -45,
-    "exact": false
+    "score": -70,
+    "exact": false,
+    "kind": "pages",
+    "barrier": "email",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "mediafire.com",
     "score": -40,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "barrier": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "download1.mediafire.com",
     "score": -40,
-    "exact": true
+    "exact": true,
+    "kind": "uploads",
+    "barrier": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "4shared.com",
     "score": -40,
-    "exact": false
+    "exact": false,
+    "kind": "pages"
   },
   {
     "host": "sendspace.com",
     "score": -40,
-    "exact": false
+    "exact": false,
+    "kind": "pages"
   },
   {
     "host": "gofile.io",
     "score": -45,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "barrier": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "transfer.sh",
-    "score": -40,
-    "exact": false
+    "score": -80,
+    "exact": false,
+    "kind": "uploads",
+    "barrier": "none",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "ufile.io",
     "score": -45,
-    "exact": false
-  },
-  {
-    "host": "bayfiles.com",
-    "score": -55,
-    "exact": false
-  },
-  {
-    "host": "anonfiles.com",
-    "score": -65,
-    "exact": false
-  },
-  {
-    "host": "anonfile.com",
-    "score": -65,
-    "exact": false
+    "exact": false,
+    "kind": "pages"
   },
   {
     "host": "anonymousfiles.io",
@@ -147,7 +253,13 @@
   {
     "host": "pastebin.com",
     "score": -35,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "filePaths": [
+      "raw"
+    ],
+    "barrier": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "paste.ee",
@@ -177,121 +289,158 @@
   {
     "host": "nexusmods.com",
     "score": -15,
-    "exact": false
+    "exact": false,
+    "kind": "pages",
+    "check": "scanned",
+    "checked": "2026-12-09"
   },
   {
     "host": "staticdelivery.nexusmods.com",
     "score": -15,
-    "exact": true
+    "exact": true,
+    "kind": "uploads",
+    "check": "scanned",
+    "checked": "2026-12-09"
   },
   {
     "host": "unknowncheats.me",
     "score": -70,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "mpgh.net",
     "score": -70,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "hackforums.net",
     "score": -70,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "elitepvpers.com",
     "score": -70,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "ownedcore.com",
     "score": -70,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "forums.sythe.org",
     "score": -70,
-    "exact": true
+    "exact": true,
+    "kind": "purpose-built"
   },
   {
     "host": "cheatengine.org",
     "score": -65,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "v3rmillion.net",
     "score": -80,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "wearedevs.net",
     "score": -80,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "nulled.to",
     "score": -75,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "nulled.cc",
     "score": -75,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "cracked.io",
     "score": -75,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "leakforums.net",
     "score": -75,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "getintopc.com",
     "score": -55,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "crackedpc.com",
     "score": -75,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "emuparadise.me",
     "score": -45,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "romsmania.cc",
     "score": -45,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "romspure.cc",
     "score": -45,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "wowroms.com",
     "score": -45,
-    "exact": false
+    "exact": false,
+    "kind": "purpose-built"
   },
   {
     "host": "download.cnet.com",
     "score": -35,
-    "exact": true
+    "exact": true,
+    "kind": "download-site",
+    "barrier": "publisher",
+    "check": "none",
+    "checked": "2026-12-09"
   },
   {
     "host": "softonic.com",
-    "score": -35,
-    "exact": false
+    "score": -20,
+    "exact": false,
+    "kind": "download-site",
+    "barrier": "publisher",
+    "check": "scanned",
+    "checked": "2026-12-09"
   },
   {
     "host": "filehippo.com",
-    "score": -25,
-    "exact": false
+    "score": -10,
+    "exact": false,
+    "kind": "download-site",
+    "barrier": "closed",
+    "check": "scanned",
+    "checked": "2026-12-09"
   }
 ]
