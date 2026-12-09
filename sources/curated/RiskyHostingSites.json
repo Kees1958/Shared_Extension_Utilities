@@ -227,6 +227,9 @@
     "score": -45,
     "exact": false,
     "kind": "pages",
+    "filePaths": [
+      "download"
+    ],
     "barrier": "none",
     "checked": "2026-12-09"
   },
