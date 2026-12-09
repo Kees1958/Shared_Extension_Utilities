@@ -67,7 +67,22 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
 - **Keep GitHub up to date.** Every zipped release is also put on the extension's GitHub repository, in the repo
   layout (unpacked extension in the root, tools in `tools/`, docs in the root). First check GitHub for edits the
   owner made there and carry them over, then commit the same source as the zip, then push.
-- **Unreleased "next version" work goes to the `next-version` branch**, never to `main`. `main` always holds the
-  last released version.
+- **A zip is not finished until it is on `main`** (owner 2026-12-09, hard gate). Making the zip and putting the
+  same source on `main` are ONE step, done in the same session, before the zip is reported as done:
+  1. Commit the zipped tree and put it on `main` (merge or fast-forward; never a force push), then push.
+  2. Check: the `manifest.json` version on `origin/main` equals the zip's version. Not equal = not done.
+  3. The closing summary states "on main: <version> (<commit>)" for every extension zipped.
+  The owner's request for the zip is also the request to put it on `main`: no separate question. If it cannot be
+  put on `main` (no permission, or the session may only push to another branch), the FIRST line of the summary says
+  so as a blocking problem, with the branch name — never left silently on a side branch.
+- **Start-of-session check** (owner 2026-12-09). After fetching all branches: if any branch holds a higher
+  `manifest.json` version than `main`, a zipped release is missing from `main`. Report it first, before any other
+  work, and put it on `main` once the owner confirms that version was zipped.
+- **One work branch: `next-version`** (owner 2026-12-09). Unreleased work goes there, never to `main`; `main` always
+  holds the last released (zipped) version. No extra branches (`next-version-2`, `release-x.y.z`, …). When a session
+  may only push to a branch with another name, its work is merged into `next-version` (or, for a zip, into `main`)
+  before the session ends. Once a release is on `main`, branches whose work is fully on `main` are deleted.
+  Real incidents: 2026-12-04 (SSS 2.0 and 3PM 5.2.1 missing on GitHub) and 2026-12-08 (3PM 6.1.2 and SSS 2.2.2 were
+  zipped but left on `next-version-2`; `main` stayed on 6.1.1 / 2.2.1, so the next session saw an old version).
 - **GitHub protection** (`protect-repos.sh`): no force push and no deletion of the default branch; tags can't be
   moved or deleted. A mistake on `main` is fixed with a new commit.
