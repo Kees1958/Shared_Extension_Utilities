@@ -5,7 +5,7 @@
 One manual for 3P Matrix (3PM), Safe Surfing Sentinel (SSS), DownloadSentinel (DS), 3D Matrix Evolution (3DM) and
 uBlock Dynamic (uBD). Merged on 2026-12-04 (owner: "merge, you choose") from the two manuals that had grown apart:
 `Xplainer_Programming_principles_audit.md` (3PM family, v24) and `Xplainer_Programming_principles_conscript.md`
-(uBD, v15). Both are kept next to this file, marked superseded, for reference only; this file is the one to read
+(uBD, v15). Both were deleted on 2026-12-09 (FAMILY_RULES "delete what is superseded"; git history keeps them); this file is the one to read
 and maintain.
 
 **[FAMILY_RULES.md](FAMILY_RULES.md) comes first and wins** where this text differs (for example: one release zip per
@@ -3781,3 +3781,5 @@ The merged manual continues the 3PM manual's numbering (v24 was the last 3PM man
   version, set the version above the store, `main` and every branch, push the release source to `main`, and only then
   build the zip from that commit. Replaces "a zip is not finished until it is on `main`", which still allowed a zip
   to be handed over before the push — exactly how uBD 11.3.7 was lost from GitHub.
+- **Delete what is superseded** (FAMILY_RULES, hard rule): a replaced file, manual, list, tool or branch is deleted in
+  the same change; git history is the archive. The two old manuals and their PDFs were deleted.
