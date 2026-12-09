@@ -1,5 +1,7 @@
 # Programming principles — every extension
 
+**Version v25 (2026-12-09)** — version history in Appendix C, "This manual".
+
 One manual for 3P Matrix (3PM), Safe Surfing Sentinel (SSS), DownloadSentinel (DS), 3D Matrix Evolution (3DM) and
 uBlock Dynamic (uBD). Merged on 2026-12-04 (owner: "merge, you choose") from the two manuals that had grown apart:
 `Xplainer_Programming_principles_audit.md` (3PM family, v24) and `Xplainer_Programming_principles_conscript.md`
@@ -3311,6 +3313,11 @@ because the check that would have caught it was absent, not just skipped.
 
 ### Versions
 
+- **GitHub first, then the zip (v25, FAMILY_RULES hard gate).** The version is one above the highest of the Chrome Web
+  Store listing, `origin/main` and every branch; the release source is pushed to `main` BEFORE the zip is built, and
+  the zip is built from that pushed commit. A store version above `origin/main` means a published release is missing
+  from GitHub — it is put on `main` first (*incident 2026-12-09: uBD 11.3.7 was zipped and published but never
+  pushed, so the next session set 11.3.7 again for different work*).
 - **Always bump the version before packaging** — `manifest.json` for the extension (and the docs version); the tools
   version is computed by `tools/package-release.mjs` and written into `package.json` by it (never hand-edited; step 19).
   Every zip corresponds to exactly one version; two different zips never share one. A documentation-only change that is
@@ -3764,4 +3771,13 @@ Since v13 the file is `Xplainer_Programming_principles_conscript.md` (owner's re
 
 ### This manual
 
+The merged manual continues the 3PM manual's numbering (v24 was the last 3PM manual).
+
 - 2026-12-04: merged from the two manuals above (Appendix A for the numbers).
+- 2026-12-09: Chapter 10 — no coding until the design is agreed; only change code when asked; never assume.
+
+**v25 changes** (2026-12-09):
+- **GitHub first, then the zip** (Chapter 11 "Versions" and FAMILY_RULES, hard gate): check the Chrome Web Store
+  version, set the version above the store, `main` and every branch, push the release source to `main`, and only then
+  build the zip from that commit. Replaces "a zip is not finished until it is on `main`", which still allowed a zip
+  to be handed over before the push — exactly how uBD 11.3.7 was lost from GitHub.
