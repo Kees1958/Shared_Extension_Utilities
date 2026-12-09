@@ -77,16 +77,27 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
 - **Keep GitHub up to date.** Every zipped release is also put on the extension's GitHub repository, in the repo
   layout (unpacked extension in the root, tools in `tools/`, docs in the root). First check GitHub for edits the
   owner made there and carry them over, then commit the same source as the zip, then push.
-- **A zip is not finished until it is on `main`** (owner 2026-12-09, hard gate). Making the zip and putting the
-  same source on `main` are ONE step, done in the same session, before the zip is reported as done:
-  1. Commit the zipped tree and put it on `main` (merge or fast-forward; never a force push), then push.
-  2. Check: the `manifest.json` version on `origin/main` equals the zip's version. Not equal = not done.
-  3. The closing summary states "on main: <version> (<commit>)" for every extension zipped.
-  The owner's request for the zip is also the request to put it on `main`: no separate question. If it cannot be
-  put on `main` (no permission, or the session may only push to another branch), the FIRST line of the summary says
-  so as a blocking problem, with the branch name — never left silently on a side branch.
+- **GitHub FIRST, then the zip** (owner 2026-12-09, hard gate — replaces "a zip is not finished until it is on
+  `main`"). A release zip is built only from a commit that is already on `origin/main`. In this order, every time:
+  1. Fetch ALL branches (see above) and merge `main` into the working branch if it is ahead.
+  2. **Check the Chrome Web Store version.** Read the version on the extension's public store page (its link is in the
+     extension's README). If the page cannot be read, ask the owner for it in one line. Store version higher than
+     `origin/main` = a published release is missing from GitHub: report it first and stop until it is on `main`.
+  3. Set the version: one above the highest of the store, `origin/main` and every branch (never the local copy).
+  4. Run the release checks.
+  5. **Commit the release source and push it to `main`** (merge or fast-forward; never a force push).
+  6. Build the zip from that pushed commit, and check that the zip's `manifest.json` version equals the one on
+     `origin/main`. Not equal = not done.
+  7. Report "on main: <version> (<commit>)" for every extension zipped.
+  The owner's request for the zip is also the request to push: no separate question. A zip made before step 5 is not a
+  release and is not handed over. If the push cannot be done (no permission, another branch only), the FIRST line of the
+  report says so as a blocking problem and no zip is delivered.
+  Real incidents: 2026-12-04 (SSS 2.0, 3PM 5.2.1 missing on GitHub), 2026-12-08 (3PM 6.1.2, SSS 2.2.2 left on
+  `next-version-2`), 2026-12-08/09 (uBD 11.3.7 zipped and published but never pushed — the chat asked "commit and
+  push?" and stopped; the next session took 11.3.6 from GitHub and set 11.3.7 again for different work).
 - **Start-of-session check** (owner 2026-12-09). After fetching all branches: if any branch holds a higher
-  `manifest.json` version than `main`, a zipped release is missing from `main`. Report it first, before any other
+  `manifest.json` version than `main`, or the Chrome Web Store shows a higher version, a zipped release is missing
+  from `main`. Report it first, before any other
   work, and put it on `main` once the owner confirms that version was zipped.
 - **One work branch: `next-version`** (owner 2026-12-09). Unreleased work goes there, never to `main`; `main` always
   holds the last released (zipped) version. No extra branches (`next-version-2`, `release-x.y.z`, …). When a session
