@@ -21,7 +21,7 @@ uBlock Dynamic.
 | `sources/data-sources.json` | The register: every list, what it is, source, licence, tool, snapshot, date, review |
 | `exports/builtin-whitelist.json` | The built-in whitelist as JSON, for uBlock Dynamic and DownloadSentinel reviews |
 | `tools/` | The builders, the checks, `sync-shared-lists.mjs` (the master copy of the extensions' sync tool), `protect-repos.sh` |
-| `principles/` | `FAMILY_RULES.md` (every extension; wins where the manual differs) and `PROGRAMMING_PRINCIPLES.md` (the one full manual; the two old manuals are kept, superseded) |
+| `principles/` | `FAMILY_RULES.md` (every extension; wins where the manual differs) and `PROGRAMMING_PRINCIPLES.md` (the one full manual) |
 
 ## How an extension uses the lists
 
