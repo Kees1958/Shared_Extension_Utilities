@@ -36,6 +36,7 @@
       "updatedAt": "2026-12-08"
     },
     "abused-tlds": {
+      "title": "HaGeZi TLD with exceptions",
       "what": "HaGeZi 'The World's Most Abused TLDs' — 3P scripts/frames blocked from level 2 up; first-party visit = heuristics signal only (core/site-scorer.js SPAM_TLDS check)",
       "file": "data/spam-tlds.js",
       "tool": "build-spam-tlds.mjs",
@@ -48,6 +49,7 @@
       "_note": "Added to this register in the 4.5.1 audit (was shipped but unregistered since first introduced — C39a gap). Rebuilt with build-spam-tlds.mjs (from the already-cached spam-tlds-ublock.txt — same 445 TLDs / 1039 exceptions, source release unchanged) to confirm the register and the shipped file actually match, not just to bump the version stamp."
     },
     "host-list": {
+      "title": "Combined hosts",
       "what": "Merged, deduplicated host-risk table: HaGeZi DynDNS + HaGeZi Badware Hoster + Kees1958 'Suspicious websites' (risk score only, never a block — feeds core/site-scorer.js's site-visit check AND core/download-guard.js's download check via BrowserProtection.js/ScoringEngineV2.js). Since 5.1.11 this is the only place 3P Matrix uses the Kees1958 list (its former hard-block snapshot data/suspicious-hosting.js was deleted).",
       "file": "util/HostList.default.js",
       "tool": "rebuild-host-list.mjs",
@@ -78,8 +80,8 @@
       "source": "curated (tables in tools/gen-brands-data.mjs)",
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
-      "entries": 539,
-      "updatedAt": "2026-11-03"
+      "entries": 541,
+      "updatedAt": "2026-12-09"
     },
     "gov-suffixes": {
       "what": "Shared government suffixes — real sites, never a brand; unioned into top-sites",
@@ -92,15 +94,15 @@
       "updatedAt": "2026-11-03"
     },
     "suspicious-domains": {
-      "what": "Risky platforms (owner name 2026-12-04; module still named SuspiciousDomains): DynDNS services and popular platforms (github.io, drive.google.com, bit.ly, discord.com, jsdelivr.net …) with risk scores — RATING ONLY, never blocked",
+      "what": "Curated DDNS (owner name 2026-12-09, was 'Risky platforms'; module still named SuspiciousDomains): DynDNS services and popular platforms (github.io, drive.google.com, bit.ly, discord.com, jsdelivr.net …) with risk scores — RATING ONLY, never blocked",
       "file": "util/SuspiciousDomains.default.js",
       "tool": "build-curated-lists.mjs",
       "source": "curated (sources/curated/SuspiciousDomains.json)",
       "licence": "n/a — curated by this project",
       "sourceRelease": "curated",
       "entries": 50,
-      "updatedAt": "2026-12-04",
-      "title": "Risky platforms",
+      "updatedAt": "2026-12-09",
+      "title": "Curated DDNS",
       "reviewOn": "major",
       "reviewedForMajor": {
         "3P Matrix": 6,

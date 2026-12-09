@@ -88,6 +88,14 @@ const BRAND_DOMAINS_EXTRA = [
     "binance.com", "steampowered.com", "outlook.com",
 ];
 
+// ── 2b. Next version (owner 2026-12-09, project doc claude/warning-redesign-2026-12-09.md §II.6): brand names
+//    that phishing pages on open platforms use and the tables above lacked (office365-auth.firebaseapp.com was
+//    missed). keyword -> real websites ("onedrive" was already in EXISTING_113).
+const OWNER_ADDED = [
+    ["office365", ["office.com", "office365.com"]],
+    ["sharepoint", ["sharepoint.com"]],
+];
+
 // ── 3. Regional extension — every real website from the DESIGN doc's
 //    table (claude/DESIGN_lookalike_check.md, "Regional brand list
 //    (verified)"), flattened (country grouping doesn't matter for Brands.json
@@ -223,6 +231,9 @@ for (const [keyword, canonical] of EXISTING_113) {
 }
 for (const domain of BRAND_DOMAINS_EXTRA) {
     addEntry(deriveKeyword(domain), domain);
+}
+for (const [keyword, domains] of OWNER_ADDED) {
+    for (const domain of domains) addEntry(keyword, domain);
 }
 for (const domain of REGIONAL_DOMAINS) {
     if (SHARED_GOV_SUFFIXES.includes(domain)) continue; // excluded — see above
