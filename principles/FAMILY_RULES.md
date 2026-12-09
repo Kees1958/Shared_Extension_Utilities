@@ -13,7 +13,14 @@ and their PDFs stay next to it, marked superseded, for reference only.
 Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its own extra rules, and a link here.
 
 ## Working with the owner
-- **Don't assume.** When in doubt, ask. Follow instructions literally.
+- **NEVER ASSUME — "I ASSUME" = I make an ASS of U and ME** (owner 2026-12-09, hard rule). Follow instructions
+  literally. When in doubt, ask. Verify a cause before stating it; a guess is labelled as a guess, never as a fact.
+- **Only change code when the owner asks for that change** (owner 2026-12-09, hard rule). A question, an observation
+  or a discussion is answered in words — it is never a request to change code. When the owner does ask for a change,
+  everything the request does not spell out (wording of user-facing texts, placement, which extensions, scope) is
+  shown as a proposal first and built only after the owner says yes. Real incident 2026-12-09: asked to "add an
+  explanation line" to the site warning, Claude chose the wording, the extra level text and SSS as well, and started
+  building and testing without showing the proposal first.
 - **Ask before zipping.** Never make a release zip without the owner asking for it.
 - **No version number until a zip is asked for.** Work done after the last zip is "Next version" (changelogs, code
   comments). The number is set (manifest, package.json, changelog headings) only when the owner asks for the zip.
