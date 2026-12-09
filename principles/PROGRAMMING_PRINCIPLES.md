@@ -3214,6 +3214,17 @@ C24, C26, C29 and C30 are in Chapter 6.
 
 ### Scope: do what was asked
 
+- **No coding until the design is agreed (owner 2026-12-09, hard rule; FAMILY_RULES.md "Working with the owner").**
+  Order: discuss → design (written to the project docs) → the owner explicitly agrees → only then code, checks and
+  tests. No code edits, no test runs, no "quick prototype" before that agreement — not even locally, not even to try
+  something out.
+- **Only change code when the owner asks for that change (owner 2026-12-09, hard rule).** A question, an observation
+  or a discussion is answered in words, never with code. Anything a request does not spell out (wording of user-facing
+  texts, placement, which extensions, scope) is shown as a proposal first and built only after the owner says yes.
+- **NEVER ASSUME — "I ASSUME" = I make an ASS of U and ME (owner 2026-12-09, hard rule).** Verify before stating
+  something as fact; anything not verified is labelled "not checked". Real incident 2026-12-09: Claude chose the
+  wording and scope of a requested warning line itself and started building and testing; and stated as fact that a
+  lure-word check only read the host name, while no such word list exists at all.
 - **Do only what was asked.** No logic or behaviour change beyond the request, no renamed message types, storage keys or
   public API functions, no silently changed defaults (Ground Rules).
 - **Findings before fixes.** In an audit, report every finding first so the owner decides what to apply. When a
