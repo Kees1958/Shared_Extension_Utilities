@@ -75,10 +75,13 @@ Each extension keeps a short `PRINCIPLES.md` (or its style guide) with only its 
      copy, a changelog draft or memory.
   Real incident 2026-12-08: 6.1.1 / 2.2.1 were released on `main` from another session; the local fetch only fetched
   `next-version-2`, so the same numbers were used again for different zips, without the released ClickFix work.
-- **One release zip per extension:** `<name>-<version>-extension.zip`. The word "extension" and the version are in
-  the file name only. Inside is ONE folder without the version (for example `3P-Matrix/`), never a flat zip.
-- **Docs and tools are not zipped.** They live on GitHub only. Docs stay out of the extension, so a list-only update
-  can pass Chrome Web Store skip-review.
+- **Release zips:** `<name>-<version>-extension.zip` (the Chrome Web Store upload). The word "extension" and the
+  version are in the file name only. Inside is ONE folder without the version (for example `3P-Matrix/`), never a
+  flat zip.
+- **uBD and 3PM also get a tools zip and a docs zip** (owner 2026-12-09, after repeated losses of released source):
+  the owner keeps local copies of all three. They are built from the same pushed commit as the extension zip. Docs
+  stay out of the extension zip, so a list-only update can still pass Chrome Web Store skip-review. Other extensions:
+  extension zip only; docs and tools on GitHub.
 - **Changelogs live in the docs, never in the extension.**
 - **Keep GitHub up to date.** Every zipped release is also put on the extension's GitHub repository, in the repo
   layout (unpacked extension in the root, tools in `tools/`, docs in the root). First check GitHub for edits the
