@@ -25,7 +25,8 @@ import { readListData } from "./list-modules.mjs";
 // ── Settings (one place) ─────────────────────────────────────────────────────
 const EXIT = Object.freeze({ OK: 0, FOUND: 1, DID_NOT_RUN: 2 });
 const HOST_RE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
-const TYPES = new Set(["both", "script", "frame"]);
+const TYPES = new Set(["both", "script", "frame", "code-only"]);
+const CODE_ONLY = "code-only";                     // scripts and frames allowed, never trusted as a whole: not in BUILTIN_ALL
 const RISK_LISTS = Object.freeze({
   RiskyHostingSites: (d) => d.map((e) => e.host),
   SuspiciousDomains: (d) => Object.keys(d),
@@ -65,7 +66,8 @@ for (const e of B.BUILTIN_ENTRIES) {
   if (B.BUILTIN_REMOVED[e.host]) problems.push(`${e.host}: was removed or rejected (${B.BUILTIN_REMOVED[e.host]}) — listing it needs a new decision`);
 }
 const hosts = B.BUILTIN_ENTRIES.map((e) => e.host);
-if (JSON.stringify([...B.BUILTIN_ALL].sort()) !== JSON.stringify([...hosts].sort())) problems.push("BUILTIN_ALL differs from the entries");
+const trusted = B.BUILTIN_ENTRIES.filter((e) => e.type !== CODE_ONLY).map((e) => e.host);
+if (JSON.stringify([...B.BUILTIN_ALL].sort()) !== JSON.stringify(trusted.sort())) problems.push("BUILTIN_ALL differs from the entries (without the code-only ones)");
 if (Object.keys(B.BUILTIN_CATEGORY).length !== hosts.length) problems.push("BUILTIN_CATEGORY differs from the entries");
 if (!B.BUILTIN_PAYMENT.every((h) => B.BUILTIN_CATEGORY[h] === B.BUILTIN_GROUP.PAYMENT.label)) problems.push("BUILTIN_PAYMENT holds a non-payment host");
 

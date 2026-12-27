@@ -1,8 +1,8 @@
 {
   "extension": "Shared_Extension_Utilities lists",
-  "version": "2026.12.04",
-  "generated": "2026-12-04T10:43:04.274Z",
-  "entries": 407,
+  "version": "2026.12.09",
+  "generated": "2026-12-27T19:25:29.267Z",
+  "entries": 409,
   "categories": {
     "Payment": [
       {
@@ -2061,6 +2061,16 @@
         "host": "office.net",
         "type": "script",
         "reason": "Microsoft Office CDN"
+      },
+      {
+        "host": "sfx.ms",
+        "type": "both",
+        "reason": "OneDrive / Office web app assets"
+      },
+      {
+        "host": "svc.ms",
+        "type": "code-only",
+        "reason": "SharePoint / OneDrive service hosts — they also serve user files, so scripts and frames only"
       }
     ]
   },

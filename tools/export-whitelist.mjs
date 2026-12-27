@@ -3,7 +3,8 @@
 // Writes the built-in whitelist (data/builtin-domains.js — the single source) as JSON, so DownloadSentinel
 // and uBlock Stripped Dynamic can apply the same review (4.5.6). Derived output: never edit the JSON.
 //   { extension, version, generated, categories: { label: [ { host, type, reason } ] }, removed: { host: why } }
-//   type: "both" = script + frame allowed, "script" = scripts only, "frame" = frames only.
+//   type: "both" = script + frame allowed, "script" = scripts only, "frame" = frames only,
+//         "code-only" = script + frame allowed, but no trust for downloads or for the host's own pages.
 //
 // Usage:  node export-whitelist.mjs --extension ../3P-Matrix [--out builtin-whitelist.json]
 // Exit:   0 = written · 2 = did not run
