@@ -1,0 +1,23 @@
+{
+  "_about": "Our changes to HaGeZi's abused-TLD list, for the FIREWALL only (third-party requests). lists/data/firewall-tlds.js = HaGeZi's TLDs - remove + add (tools/build-firewall-tlds.mjs). Site warnings, safer regions and phishing blocks keep HaGeZi's own list (lists/data/spam-tlds.js). Owner decision 2026-12-30. The monthly review (tools/review-firewall-tlds.mjs) proposes changes to add and remove; exceptions are changed by hand only. An exception must be a domain of one known company that normal sites need; no ad, tracking or analytics domains, no hosting open to everyone.",
+  "add": {
+    "digital": "2026-12-30: many malicious domains, hardly any normal scripts",
+    "info": "2026-12-30: many malicious domains, hardly any normal scripts",
+    "live": "2026-12-30: many malicious domains, hardly any normal scripts",
+    "pro": "2026-12-30: many malicious domains, hardly any normal scripts",
+    "xyz": "2026-12-30: many malicious domains, hardly any normal scripts"
+  },
+  "remove": {
+    "business": "2026-12-30: used by more normal sites than its few malicious domains justify",
+    "health": "2026-12-30: used by more normal sites than its few malicious domains justify",
+    "studio": "2026-12-30: used by more normal sites than its few malicious domains justify"
+  },
+  "exceptions": {
+    "conde.digital": "Conde Nast: scripts of its own magazines (wired, vogue, arstechnica)",
+    "libnet.info": "Event calendars of public libraries",
+    "terrific.live": "Shop-the-video widget in web shops",
+    "user1st.info": "Accessibility tool (amtrak.com, blinkhealth.com)",
+    "vgdynamic.info": "Vanguard: scripts of its own investor sites",
+    "webediamovies.pro": "Webedia: scripts of cinema websites"
+  }
+}

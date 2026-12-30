@@ -48,6 +48,17 @@
       "updatedAt": "2026-12-08",
       "_note": "Added to this register in the 4.5.1 audit (was shipped but unregistered since first introduced — C39a gap). Rebuilt with build-spam-tlds.mjs (from the already-cached spam-tlds-ublock.txt — same 445 TLDs / 1039 exceptions, source release unchanged) to confirm the register and the shipped file actually match, not just to bump the version stamp."
     },
+    "firewall-tlds": {
+      "title": "Firewall TLDs",
+      "what": "HaGeZi TLD with exceptions, minus the TLDs we leave out, plus the TLDs we add — for third-party blocks in the firewall only",
+      "file": "data/firewall-tlds.js",
+      "tool": "build-firewall-tlds.mjs",
+      "source": "lists/data/spam-tlds.js + curated (sources/curated/FirewallTlds.json); monthly review: tools/review-firewall-tlds.mjs",
+      "licence": "GPLv3 — HaGeZi DNS blocklists, changed by this project",
+      "sourceRelease": "2026.1129.0835.44",
+      "entries": 448,
+      "updatedAt": "2026-12-30"
+    },
     "host-list": {
       "title": "Combined hosts",
       "what": "Merged, deduplicated host-risk table: HaGeZi DynDNS + HaGeZi Badware Hoster + Kees1958 'Suspicious websites' (risk score only, never a block — feeds core/site-scorer.js's site-visit check AND core/download-guard.js's download check via BrowserProtection.js/ScoringEngineV2.js). Since 5.1.11 this is the only place 3P Matrix uses the Kees1958 list (its former hard-block snapshot data/suspicious-hosting.js was deleted).",

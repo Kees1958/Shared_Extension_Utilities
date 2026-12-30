@@ -15,9 +15,12 @@ import { LISTS_ROOT, LISTS_DATA, LISTS_UTIL } from "./repo-layout.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const EXIT = Object.freeze({ OK: 0, FAILED: 1, DID_NOT_RUN: 2 });
 const JS_RE = /\.(m?js)$/;
+const TOOL_FOLDERS = Object.freeze([HERE, join(HERE, "firewall-tlds")]);   // folders with tool code
 // Builder checks that run offline (the others rebuild from upstream; their result is covered by freshness).
 const STEPS = Object.freeze([
   ["build-spam-tlds.mjs", "--check"],
+  ["build-firewall-tlds.mjs", "--check"],                             // 2026-12-30: HaGeZi's TLDs with our changes
+  ["test-firewall-tlds.mjs"],
   ["build-scam-host-list.mjs", "--check"],
   ["build-country-geo.mjs", "--check"],
   ["test-dnr-filter.mjs"],
@@ -34,7 +37,7 @@ function run(file, args = []) {
 
 let worst = EXIT.OK;
 const syntaxFiles = [
-  ...readdirSync(HERE).filter((f) => JS_RE.test(f)).map((f) => join(HERE, f)),
+  ...TOOL_FOLDERS.flatMap((dir) => readdirSync(dir).filter((f) => JS_RE.test(f)).map((f) => join(dir, f))),
   ...[LISTS_DATA, LISTS_UTIL].flatMap((d) => readdirSync(join(LISTS_ROOT, d)).filter((f) => JS_RE.test(f)).map((f) => join(LISTS_ROOT, d, f)))
 ];
 for (const f of syntaxFiles) {

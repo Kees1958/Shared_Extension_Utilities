@@ -18,6 +18,7 @@ uBlock Dynamic.
 | `lists.json` | The lists release: version, a sha256 per list, and the review state. The extensions' sync tool reads it |
 | `sources/curated/` | The hand-scored tables and the never-block exceptions (owner-maintained) |
 | `sources/raw/` | Cached upstream downloads (HaGeZi, Public Suffix List, IANA RDAP) |
+| `sources/history/` | Monthly counts and the last report of the firewall TLD review |
 | `sources/data-sources.json` | The register: every list, what it is, source, licence, tool, snapshot, date, review |
 | `exports/builtin-whitelist.json` | The built-in whitelist as JSON, for uBlock Dynamic and DownloadSentinel reviews |
 | `tools/` | The builders, the checks, `sync-shared-lists.mjs` (the master copy of the extensions' sync tool), `protect-repos.sh` |
@@ -46,6 +47,7 @@ Node 20+ is needed, and network access for `--fetch` and the top-sites list.
 
 1. Refresh from upstream:
    - `node tools/build-spam-tlds.mjs` (after downloading HaGeZi's `spam-tlds-ublock.txt` into `sources/raw/`)
+   - `node tools/build-firewall-tlds.mjs` (always after `build-spam-tlds.mjs`)
    - `node tools/rebuild-host-list.mjs --fetch`
    - `node tools/update-psl.mjs --fetch`
    - `node tools/update-domain-age-lists.mjs --fetch`
@@ -67,6 +69,23 @@ Node 20+ is needed, and network access for `--fetch` and the top-sites list.
 
 Every refreshed list must be rebuilt at least every 90 days (`check-list-freshness.mjs`), and before an extension
 release copies it.
+
+## Firewall TLDs: our own version of HaGeZi's list (owner decision 2026-12-30)
+
+`lists/data/firewall-tlds.js` = HaGeZi's abused TLDs, minus the TLDs we leave out, plus the TLDs we add. It is for
+third-party blocks in the firewall only. Site warnings, safer regions and phishing blocks keep HaGeZi's own list
+(`spam-tlds.js`). Our changes are in `sources/curated/FirewallTlds.json`; after an edit, run
+`node tools/build-firewall-tlds.mjs` and make a lists release.
+
+**Monthly review.** On the 3rd of every month a GitHub Action (`.github/workflows/firewall-tlds.yml`) counts per TLD how
+many malicious domains are not blocked yet, and how many normal sites load scripts from it. It opens one pull request
+with a report. The list changes only when the result is the same three months in a row **and** you merge.
+- Merge = agree, and keep the counts. Close = keep the list as it is; the three months start again.
+- Needs, once: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+- GitHub switches the job off after 60 days without activity in the repository; merging every month prevents that.
+- By hand: `node tools/review-firewall-tlds.mjs --dry-run` (report only). All limits: `tools/firewall-tlds/config.mjs`.
+
+Counts come from HaGeZi DNS blocklists (GPLv3) and DuckDuckGo Tracker Radar (CC BY-NC-SA 4.0); only counts are kept.
 
 ## Reviews (owner decision 2026-12-04)
 

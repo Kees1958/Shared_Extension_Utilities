@@ -8,6 +8,7 @@
 //                     never copied by an extension (lists.json marks what is copyable).
 //   sources/curated/  the hand-made tables (owner-maintained) — the single source of truth of the curated lists
 //   sources/raw/      cached upstream downloads (HaGeZi, Public Suffix List, IANA RDAP) — refreshed with --fetch
+//   sources/history/  the monthly counts and report of the firewall TLD review (tools/review-firewall-tlds.mjs)
 //   sources/data-sources.json   the register: every list, its source, licence, tool, snapshot, review state
 //   lists.json        the release record: version (tag), and per copyable file its sha256 (tools/build-manifest.mjs)
 //

@@ -1,0 +1,74 @@
+# Monthly review of the firewall TLD list. Counts, writes a report and opens ONE pull request. It never changes main:
+# the owner merges (agree) or closes (keep the list as it is). What it does: tools/review-firewall-tlds.mjs.
+# Needs, once: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Firewall TLDs - monthly review
+
+on:
+  schedule:
+    - cron: "23 4 3 * *"        # the 3rd of every month, 04:23 UTC
+  workflow_dispatch: {}         # button "Run workflow"
+
+permissions:
+  contents: write               # push the work branch
+  pull-requests: write          # open or update the pull request
+
+concurrency:
+  group: firewall-tlds          # never two runs at once
+  cancel-in-progress: false
+
+env:
+  WORK_BRANCH: bot/firewall-tlds
+  BASE_BRANCH: main
+  HISTORY: sources/history/firewall-tlds.json
+  REPORT: sources/history/firewall-tlds-report.md
+  BOT_NAME: github-actions[bot]
+  BOT_MAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1     # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Take over the counts of a pull request that is still open
+        run: |
+          open=$(gh pr list --head "$WORK_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq 'length')
+          if [ "$open" -gt 0 ]; then
+            git fetch --depth 1 origin "$WORK_BRANCH"
+            git checkout FETCH_HEAD -- "$HISTORY"
+            git reset --quiet
+          fi
+
+      - name: Review
+        run: node tools/review-firewall-tlds.mjs
+
+      # Not check-all.mjs: that also fails when another list is older than 90 days, which must not stop this review.
+      - name: Checks
+        run: |
+          node tools/test-firewall-tlds.mjs
+          node tools/build-firewall-tlds.mjs --check
+          node tools/build-manifest.mjs --check
+
+      - name: Open or update the pull request
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing new."; exit 0; fi
+          title="Firewall TLDs: review $(date -u +%Y-%m)"
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_MAIL"
+          git switch --force-create "$WORK_BRANCH"
+          git add --all sources lists lists.json
+          git commit --quiet -m "$title"
+          git push --force origin "$WORK_BRANCH"
+          number=$(gh pr list --head "$WORK_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body-file "$REPORT"
+          else
+            gh pr create --head "$WORK_BRANCH" --base "$BASE_BRANCH" --title "$title" --body-file "$REPORT"
+          fi

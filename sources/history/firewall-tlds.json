@@ -1,0 +1,58 @@
+{
+  "_about": "Monthly counts per TLD for the firewall TLD list (tools/review-firewall-tlds.mjs). Counts only. threat = share of the HaGeZi threat list; sites = share of normal sites that load scripts from the TLD (sum per domain, an upper limit); frames = the same for domains that serve only frames (shown, does not decide), counted from DuckDuckGo Tracker Radar (CC BY-NC-SA 4.0).",
+  "months": {
+    "2026-12": {
+      "date": "2026-12-30",
+      "threatList": 869047,
+      "normalDomains": 21674,
+      "wishes": {
+        "add": [],
+        "takeOut": [],
+        "remove": [],
+        "putBack": []
+      },
+      "tlds": {
+        "business": {
+          "threat": 0.000121,
+          "sites": 0.000892,
+          "frames": 0
+        },
+        "digital": {
+          "threat": 0.008365,
+          "sites": 0.000789,
+          "frames": 0
+        },
+        "health": {
+          "threat": 0.000044,
+          "sites": 0.000824,
+          "frames": 0
+        },
+        "info": {
+          "threat": 0.030913,
+          "sites": 0.000543,
+          "frames": 0
+        },
+        "live": {
+          "threat": 0.013583,
+          "sites": 0.000453,
+          "frames": 0.013363
+        },
+        "pro": {
+          "threat": 0.008531,
+          "sites": 0.000316,
+          "frames": 0
+        },
+        "studio": {
+          "threat": 0.000128,
+          "sites": 0.00311,
+          "frames": 0
+        },
+        "xyz": {
+          "threat": 0.049376,
+          "sites": 0.000823,
+          "frames": 0.000027
+        }
+      }
+    }
+  }
+}
